@@ -8,4 +8,4 @@ This project source code is as close as possible to the original Core Design tom
 
 Project for WATCOM 10.6, host Windows, target MS-DOS. Compile using wmake.
 
-<img src="https://github.com/ed-kurlyak/TOMBRAID/blob/main/pics/tomb1.png" alt="Lara Croft Tomb Raider 1 image">
+<img src="https://github.com/ed-kurlyak/TOMBRAID-1996/blob/main/pics/tomb1.png" alt="Lara Croft Tomb Raider 1 image">
