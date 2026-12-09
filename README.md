@@ -6,6 +6,6 @@ This project source code is as close as possible to the original Core Design tom
 
 ## Recommended Build Environment
 
-Project for WATCOM 10.6, host Windows, target MS-DOS, to compile using wmake.
+Project for Watcom C/C++ 10.6, with Windows as the host platform and MS-DOS as the target platform, built using WMAKE.
 
 <img src="https://github.com/ed-kurlyak/TOMBRAID-1996/blob/main/pics/tomb1.png" alt="Lara Croft Tomb Raider 1 image">
