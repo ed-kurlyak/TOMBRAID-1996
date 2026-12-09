@@ -1,0 +1,990 @@
+!define BLANK ""
+d:\0.0-watdos106_now_decomp\tombraid\3d_xouta.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\3d_xouta.asm .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wasm specific\3d_xouta.asm -i=C:\WATCOM10\h -mf -5r -w4 -e25 -zq
+
+d:\0.0-watdos106_now_decomp\tombraid\profile.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\hmi\profile.c .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wcc386 hmi\profile.c -i=C:\WATCOM10\h -w4 -e25 -zq -otexan -d2 -5r -bt=dos&
+ -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\sosez.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\hmi\sosez.c .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wcc386 hmi\sosez.c -i=C:\WATCOM10\h -w4 -e25 -zq -otexan -d2 -5r -bt=dos -&
+mf
+
+d:\0.0-watdos106_now_decomp\tombraid\bod_part.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\bod_part.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\bod_part.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\bubble.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\effects\bubble.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\bubble.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\cha_blok.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\cha_blok.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\cha_blok.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\din_stom.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\din_stom.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\din_stom.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\earthquk.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\earthquk.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\earthquk.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\explosio.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\explosio.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\explosio.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\fin_levl.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\fin_levl.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\fin_levl.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\flicker.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\effects\flicker.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\flicker.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\flipmap.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\effects\flipmap.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\flipmap.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\flood.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\effects\flood.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\flood.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lara_eff.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\lara_eff.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\lara_eff.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\missile.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\effects\missile.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\missile.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\powerup.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\effects\powerup.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\powerup.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\rai_blok.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\rai_blok.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\rai_blok.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\ricochet.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\ricochet.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\ricochet.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\sand.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\effects\sand.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\sand.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\splash.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\effects\splash.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\splash.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\sta2slop.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\sta2slop.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\sta2slop.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\turn_180.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\turn_180.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\turn_180.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\twinkle.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\effects\twinkle.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\twinkle.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\watrfall.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\effects\watrfall.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 effects\watrfall.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\abortion.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\objects\abortion.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\abortion.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\alligatr.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\objects\alligatr.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\alligatr.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\ape.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\objects\ape.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\ape.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om &
+-oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\baldy.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\objects\baldy.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\baldy.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\bat.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\objects\bat.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\bat.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om &
+-oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\bear.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\bear.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\bear.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\blood.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\objects\blood.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\blood.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\boat.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\boat.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\boat.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\bridge.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\bridge.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\bridge.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\cabin.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\objects\cabin.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\cabin.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\centaur.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\objects\centaur.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\centaur.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\cog.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\objects\cog.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\cog.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om &
+-oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\cowboy.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\cowboy.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\cowboy.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\crocodle.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\objects\crocodle.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\crocodle.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\dino.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\dino.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\dino.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\door.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\door.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\door.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\gunshot.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\objects\gunshot.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\gunshot.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\keyhole.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\objects\keyhole.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\keyhole.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\larson.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\larson.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\larson.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lion.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\lion.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\lion.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\misc.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\misc.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\misc.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\mummy.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\objects\mummy.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\mummy.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\mutant.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\mutant.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\mutant.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\natla.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\objects\natla.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\natla.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\pickup.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\pickup.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\pickup.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\pierre.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\pierre.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\pierre.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\pod.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\objects\pod.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\pod.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om &
+-oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\puzz_hol.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\objects\puzz_hol.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\puzz_hol.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\raptor.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\raptor.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\raptor.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\rat.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\objects\rat.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\rat.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om &
+-oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\scion.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\objects\scion.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\scion.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\skatekid.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\objects\skatekid.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\skatekid.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\statue.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\statue.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\statue.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\switch.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\objects\switch.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\switch.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\trapdoor.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\objects\trapdoor.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\trapdoor.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\vole.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\vole.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\vole.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\wolf.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\objects\wolf.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 objects\wolf.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\3d_gen.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\3d_gen.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\3d_gen.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\3d_line.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\3d_line.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\3d_line.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\3d_out.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\3d_out.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\3d_out.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\bbuffer.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\bbuffer.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\bbuffer.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\box.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\specific\box.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\box.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\camera.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\camera.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\camera.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\cinema.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\cinema.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\cinema.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\collide.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\collide.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\collide.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\ctr_util.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\ctr_util.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\ctr_util.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\demo.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\demo.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\demo.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\draw.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\draw.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\draw.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\file.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\file.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\file.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\game.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\game.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\game.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\gameflow.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\gameflow.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\gameflow.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\init.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\init.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\init.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\input.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\specific\input.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\input.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\inventry.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\inventry.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\inventry.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\invfunc.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\invfunc.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\invfunc.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\invvars.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\invvars.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\invvars.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\items.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\specific\items.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\items.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lara.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\lara.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\lara.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lara1gun.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\lara1gun.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\lara1gun.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lara2gun.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\lara2gun.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\lara2gun.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\larafire.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\larafire.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\larafire.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\laramisc.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\laramisc.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\laramisc.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\larasurf.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\larasurf.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\larasurf.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\laraswim.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\laraswim.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\laraswim.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lot.obj : d:\0.0-watdos106_now_decomp\t&
+ombraid\specific\lot.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\lot.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\main.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\main.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\main.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\matrix.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\matrix.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\matrix.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\op_comp.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\op_comp.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\op_comp.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\op_contr.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\op_contr.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\op_contr.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\op_graph.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\op_graph.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\op_graph.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\op_passp.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\op_passp.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\op_passp.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\op_sound.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\op_sound.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\op_sound.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\option.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\option.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\option.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\overlay.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\overlay.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\overlay.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\people.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\people.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\people.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\phd_math.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\phd_math.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\phd_math.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\reqster.obj : d:\0.0-watdos106_now_deco&
+mp\tombraid\specific\reqster.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\reqster.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+&
+ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\savegame.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\savegame.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\savegame.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\scalespr.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\specific\scalespr.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\scalespr.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol&
++ -om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\screen.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\screen.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\screen.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\setup.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\specific\setup.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\setup.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\sound.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\specific\sound.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\sound.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\sphere.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\specific\sphere.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\sphere.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ &
+-om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\text.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\text.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\text.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\timer.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\specific\timer.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\timer.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\vars.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\specific\vars.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 specific\vars.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -o&
+m -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\da_sword.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\da_sword.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\da_sword.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\dart.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\traps\dart.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\dart.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om -&
+oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\dart_emi.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\dart_emi.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\dart_emi.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\fal_blok.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\fal_blok.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\fal_blok.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\fal_ceil.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\fal_ceil.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\fal_ceil.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\flame.obj : d:\0.0-watdos106_now_decomp&
+\tombraid\traps\flame.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\flame.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om &
+-oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\lava.obj : d:\0.0-watdos106_now_decomp\&
+tombraid\traps\lava.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\lava.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om -&
+oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\ligh_emi.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\ligh_emi.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\ligh_emi.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\mid_touc.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\mid_touc.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\mid_touc.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\mov_blok.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\mov_blok.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\mov_blok.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\pendul.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\traps\pendul.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\pendul.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\rol_ball.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\rol_ball.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\rol_ball.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\rol_blok.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\rol_blok.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\rol_blok.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\spikes.obj : d:\0.0-watdos106_now_decom&
+p\tombraid\traps\spikes.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\spikes.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -om&
+ -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\tee_trap.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\tee_trap.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\tee_trap.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\tor_hamm.obj : d:\0.0-watdos106_now_dec&
+omp\tombraid\traps\tor_hamm.cpp .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ *wpp386 traps\tor_hamm.cpp -i=C:\WATCOM10\h -w0 -e25 -zq -otexan -ol -ol+ -&
+om -oc -oi -oa -or -d2 -5r -bt=dos -mf
+
+d:\0.0-watdos106_now_decomp\tombraid\tombraid.exe : d:\0.0-watdos106_now_dec&
+omp\tombraid\3d_xouta.obj d:\0.0-watdos106_now_decomp\tombraid\profile.obj d&
+:\0.0-watdos106_now_decomp\tombraid\sosez.obj d:\0.0-watdos106_now_decomp\to&
+mbraid\bod_part.obj d:\0.0-watdos106_now_decomp\tombraid\bubble.obj d:\0.0-w&
+atdos106_now_decomp\tombraid\cha_blok.obj d:\0.0-watdos106_now_decomp\tombra&
+id\din_stom.obj d:\0.0-watdos106_now_decomp\tombraid\earthquk.obj d:\0.0-wat&
+dos106_now_decomp\tombraid\explosio.obj d:\0.0-watdos106_now_decomp\tombraid&
+\fin_levl.obj d:\0.0-watdos106_now_decomp\tombraid\flicker.obj d:\0.0-watdos&
+106_now_decomp\tombraid\flipmap.obj d:\0.0-watdos106_now_decomp\tombraid\flo&
+od.obj d:\0.0-watdos106_now_decomp\tombraid\lara_eff.obj d:\0.0-watdos106_no&
+w_decomp\tombraid\missile.obj d:\0.0-watdos106_now_decomp\tombraid\powerup.o&
+bj d:\0.0-watdos106_now_decomp\tombraid\rai_blok.obj d:\0.0-watdos106_now_de&
+comp\tombraid\ricochet.obj d:\0.0-watdos106_now_decomp\tombraid\sand.obj d:\&
+0.0-watdos106_now_decomp\tombraid\splash.obj d:\0.0-watdos106_now_decomp\tom&
+braid\sta2slop.obj d:\0.0-watdos106_now_decomp\tombraid\turn_180.obj d:\0.0-&
+watdos106_now_decomp\tombraid\twinkle.obj d:\0.0-watdos106_now_decomp\tombra&
+id\watrfall.obj d:\0.0-watdos106_now_decomp\tombraid\abortion.obj d:\0.0-wat&
+dos106_now_decomp\tombraid\alligatr.obj d:\0.0-watdos106_now_decomp\tombraid&
+\ape.obj d:\0.0-watdos106_now_decomp\tombraid\baldy.obj d:\0.0-watdos106_now&
+_decomp\tombraid\bat.obj d:\0.0-watdos106_now_decomp\tombraid\bear.obj d:\0.&
+0-watdos106_now_decomp\tombraid\blood.obj d:\0.0-watdos106_now_decomp\tombra&
+id\boat.obj d:\0.0-watdos106_now_decomp\tombraid\bridge.obj d:\0.0-watdos106&
+_now_decomp\tombraid\cabin.obj d:\0.0-watdos106_now_decomp\tombraid\centaur.&
+obj d:\0.0-watdos106_now_decomp\tombraid\cog.obj d:\0.0-watdos106_now_decomp&
+\tombraid\cowboy.obj d:\0.0-watdos106_now_decomp\tombraid\crocodle.obj d:\0.&
+0-watdos106_now_decomp\tombraid\dino.obj d:\0.0-watdos106_now_decomp\tombrai&
+d\door.obj d:\0.0-watdos106_now_decomp\tombraid\gunshot.obj d:\0.0-watdos106&
+_now_decomp\tombraid\keyhole.obj d:\0.0-watdos106_now_decomp\tombraid\larson&
+.obj d:\0.0-watdos106_now_decomp\tombraid\lion.obj d:\0.0-watdos106_now_deco&
+mp\tombraid\misc.obj d:\0.0-watdos106_now_decomp\tombraid\mummy.obj d:\0.0-w&
+atdos106_now_decomp\tombraid\mutant.obj d:\0.0-watdos106_now_decomp\tombraid&
+\natla.obj d:\0.0-watdos106_now_decomp\tombraid\pickup.obj d:\0.0-watdos106_&
+now_decomp\tombraid\pierre.obj d:\0.0-watdos106_now_decomp\tombraid\pod.obj &
+d:\0.0-watdos106_now_decomp\tombraid\puzz_hol.obj d:\0.0-watdos106_now_decom&
+p\tombraid\raptor.obj d:\0.0-watdos106_now_decomp\tombraid\rat.obj d:\0.0-wa&
+tdos106_now_decomp\tombraid\scion.obj d:\0.0-watdos106_now_decomp\tombraid\s&
+katekid.obj d:\0.0-watdos106_now_decomp\tombraid\statue.obj d:\0.0-watdos106&
+_now_decomp\tombraid\switch.obj d:\0.0-watdos106_now_decomp\tombraid\trapdoo&
+r.obj d:\0.0-watdos106_now_decomp\tombraid\vole.obj d:\0.0-watdos106_now_dec&
+omp\tombraid\wolf.obj d:\0.0-watdos106_now_decomp\tombraid\3d_gen.obj d:\0.0&
+-watdos106_now_decomp\tombraid\3d_line.obj d:\0.0-watdos106_now_decomp\tombr&
+aid\3d_out.obj d:\0.0-watdos106_now_decomp\tombraid\bbuffer.obj d:\0.0-watdo&
+s106_now_decomp\tombraid\box.obj d:\0.0-watdos106_now_decomp\tombraid\camera&
+.obj d:\0.0-watdos106_now_decomp\tombraid\cinema.obj d:\0.0-watdos106_now_de&
+comp\tombraid\collide.obj d:\0.0-watdos106_now_decomp\tombraid\ctr_util.obj &
+d:\0.0-watdos106_now_decomp\tombraid\demo.obj d:\0.0-watdos106_now_decomp\to&
+mbraid\draw.obj d:\0.0-watdos106_now_decomp\tombraid\file.obj d:\0.0-watdos1&
+06_now_decomp\tombraid\game.obj d:\0.0-watdos106_now_decomp\tombraid\gameflo&
+w.obj d:\0.0-watdos106_now_decomp\tombraid\init.obj d:\0.0-watdos106_now_dec&
+omp\tombraid\input.obj d:\0.0-watdos106_now_decomp\tombraid\inventry.obj d:\&
+0.0-watdos106_now_decomp\tombraid\invfunc.obj d:\0.0-watdos106_now_decomp\to&
+mbraid\invvars.obj d:\0.0-watdos106_now_decomp\tombraid\items.obj d:\0.0-wat&
+dos106_now_decomp\tombraid\lara.obj d:\0.0-watdos106_now_decomp\tombraid\lar&
+a1gun.obj d:\0.0-watdos106_now_decomp\tombraid\lara2gun.obj d:\0.0-watdos106&
+_now_decomp\tombraid\larafire.obj d:\0.0-watdos106_now_decomp\tombraid\laram&
+isc.obj d:\0.0-watdos106_now_decomp\tombraid\larasurf.obj d:\0.0-watdos106_n&
+ow_decomp\tombraid\laraswim.obj d:\0.0-watdos106_now_decomp\tombraid\lot.obj&
+ d:\0.0-watdos106_now_decomp\tombraid\main.obj d:\0.0-watdos106_now_decomp\t&
+ombraid\matrix.obj d:\0.0-watdos106_now_decomp\tombraid\op_comp.obj d:\0.0-w&
+atdos106_now_decomp\tombraid\op_contr.obj d:\0.0-watdos106_now_decomp\tombra&
+id\op_graph.obj d:\0.0-watdos106_now_decomp\tombraid\op_passp.obj d:\0.0-wat&
+dos106_now_decomp\tombraid\op_sound.obj d:\0.0-watdos106_now_decomp\tombraid&
+\option.obj d:\0.0-watdos106_now_decomp\tombraid\overlay.obj d:\0.0-watdos10&
+6_now_decomp\tombraid\people.obj d:\0.0-watdos106_now_decomp\tombraid\phd_ma&
+th.obj d:\0.0-watdos106_now_decomp\tombraid\reqster.obj d:\0.0-watdos106_now&
+_decomp\tombraid\savegame.obj d:\0.0-watdos106_now_decomp\tombraid\scalespr.&
+obj d:\0.0-watdos106_now_decomp\tombraid\screen.obj d:\0.0-watdos106_now_dec&
+omp\tombraid\setup.obj d:\0.0-watdos106_now_decomp\tombraid\sound.obj d:\0.0&
+-watdos106_now_decomp\tombraid\sphere.obj d:\0.0-watdos106_now_decomp\tombra&
+id\text.obj d:\0.0-watdos106_now_decomp\tombraid\timer.obj d:\0.0-watdos106_&
+now_decomp\tombraid\vars.obj d:\0.0-watdos106_now_decomp\tombraid\da_sword.o&
+bj d:\0.0-watdos106_now_decomp\tombraid\dart.obj d:\0.0-watdos106_now_decomp&
+\tombraid\dart_emi.obj d:\0.0-watdos106_now_decomp\tombraid\fal_blok.obj d:\&
+0.0-watdos106_now_decomp\tombraid\fal_ceil.obj d:\0.0-watdos106_now_decomp\t&
+ombraid\flame.obj d:\0.0-watdos106_now_decomp\tombraid\lava.obj d:\0.0-watdo&
+s106_now_decomp\tombraid\ligh_emi.obj d:\0.0-watdos106_now_decomp\tombraid\m&
+id_touc.obj d:\0.0-watdos106_now_decomp\tombraid\mov_blok.obj d:\0.0-watdos1&
+06_now_decomp\tombraid\pendul.obj d:\0.0-watdos106_now_decomp\tombraid\rol_b&
+all.obj d:\0.0-watdos106_now_decomp\tombraid\rol_blok.obj d:\0.0-watdos106_n&
+ow_decomp\tombraid\spikes.obj d:\0.0-watdos106_now_decomp\tombraid\tee_trap.&
+obj d:\0.0-watdos106_now_decomp\tombraid\tor_hamm.obj .AUTODEPEND
+ @d:
+ cd d:\0.0-watdos106_now_decomp\tombraid
+ @%write tombraid.lk1 NAME tombraid
+ @%append tombraid.lk1 FIL 3d_xouta.obj,profile.obj,sosez.obj,bod_part.obj,b&
+ubble.obj,cha_blok.obj,din_stom.obj,earthquk.obj,explosio.obj,fin_levl.obj,f&
+licker.obj,flipmap.obj,flood.obj,lara_eff.obj,missile.obj,powerup.obj,rai_bl&
+ok.obj,ricochet.obj,sand.obj,splash.obj,sta2slop.obj,turn_180.obj,twinkle.ob&
+j,watrfall.obj,abortion.obj,alligatr.obj,ape.obj,baldy.obj,bat.obj,bear.obj,&
+blood.obj,boat.obj,bridge.obj,cabin.obj,centaur.obj,cog.obj,cowboy.obj,croco&
+dle.obj,dino.obj,door.obj,gunshot.obj,keyhole.obj,larson.obj,lion.obj,misc.o&
+bj,mummy.obj,mutant.obj,natla.obj,pickup.obj,pierre.obj,pod.obj,puzz_hol.obj&
+,raptor.obj,rat.obj,scion.obj,skatekid.obj,statue.obj,switch.obj,trapdoor.ob&
+j,vole.obj,wolf.obj,3d_gen.obj,3d_line.obj,3d_out.obj,bbuffer.obj,box.obj,ca&
+mera.obj,cinema.obj,collide.obj,ctr_util.obj,demo.obj,draw.obj,file.obj,game&
+.obj,gameflow.obj,init.obj,input.obj,inventry.obj,invfunc.obj,invvars.obj,it&
+ems.obj,lara.obj,lara1gun.obj,lara2gun.obj,larafire.obj,laramisc.obj,larasur&
+f.obj,laraswim.obj,lot.obj,main.obj,matrix.obj,op_comp.obj,op_contr.obj,op_g&
+raph.obj,op_passp.obj,op_sound.obj,option.obj,overlay.obj,people.obj,phd_mat&
+h.obj,reqster.obj,savegame.obj,scalespr.obj,screen.obj,setup.obj,sound.obj,s&
+phere.obj,text.obj,timer.obj,vars.obj,da_sword.obj,dart.obj,dart_emi.obj,fal&
+_blok.obj,fal_ceil.obj,flame.obj,lava.obj,ligh_emi.obj,mid_touc.obj,mov_blok&
+.obj,pendul.obj,rol_ball.obj,rol_blok.obj,spikes.obj,tee_trap.obj,tor_hamm.o&
+bj
+ @%append tombraid.lk1 
+ *wlink d all SYS dos4g op m op st=262144 libp HMI libf SOSW1CR.LIB op maxe=&
+25 op q op symf @tombraid.lk1
+
