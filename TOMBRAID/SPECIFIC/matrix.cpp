@@ -56,8 +56,18 @@ void phd_GenerateW2V(PHD_3DPOS *viewpos)
 	m_MatrixStack[0]._11 = TRIGMULT2(cx, cz);
 	m_MatrixStack[0]._12 = TRIGMULT3(sx, cy, cz) + TRIGMULT2(sy, sz);
 
-	//widescreen
-	float fAspect = 4.0f / 3.0f;
+	//widescreen correction
+	float fAspect = 1.333333f;
+	if (vid_desc.Screen_Width == 640)
+	{
+		fAspect = 1.333333f;	//640 поделить на 480 будет 1,333333
+	}
+	if (vid_desc.Screen_Width == 320)
+	{
+		//fAspect = 1.6f / 1.333333f;	//320 поделить на 200 будет 1,6
+		fAspect = 1.2f;	//1.6f поделить на 1.333333f будет 1,2
+	}
+
 	m_MatrixStack[0]._10 = (int)(m_MatrixStack[0]._10 * fAspect);
 	m_MatrixStack[0]._11 = (int)(m_MatrixStack[0]._11 * fAspect);
 	m_MatrixStack[0]._12 = (int)(m_MatrixStack[0]._12 * fAspect);

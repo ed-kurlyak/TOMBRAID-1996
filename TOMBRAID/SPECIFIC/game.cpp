@@ -290,9 +290,9 @@ int Print_Final_Stats(int32_t level_num)
         {
                 Input_Update();
                 S_InitialisePolyList();
-                //Clear_BackBuffer();
+                //ClearBackBuffer();
                 // Output_CopyBufferToScreen(); draw picture
-                Text_Draw();
+                T_DrawText();
 
                 S_OutputPolyList();
                 S_DumpScreen();
@@ -305,22 +305,27 @@ int Print_Final_Stats(int32_t level_num)
         }
 
 
-        if (level_num == g_GameFlow.last_level_num)
-        {
-                Game_Finished = 1;
-                // exit to inventory
+        if (level_num != g_GameFlow.last_level_num)
+		{
+			//переходим к следующему уровню
+			int next_level = level_num + 1;
 
-                for (int i = 0; i < 15; i++)
-                        ModifyStartInfo(i);
+			CreateStartInfo(next_level);
+			ModifyStartInfo(next_level);
 
-                return GF_EXIT_TO_TITLE;
-        }
-        else
-        {
-                CreateStartInfo(level_num + 1);
-                ModifyStartInfo(level_num + 1);
+			g_SaveGame.current_level = next_level;
+		}
+		else
+		{	
+			//выходим в инвентарь игра закончена
+            g_GameFinished = 1;
 
-                return (GF_START_GAME | (g_CurrentLevel + 1 & ((1 << 6) - 1)));
+            for (int i = 0; i < 15; i++)
+			{
+                    ModifyStartInfo(i);
+			}
+
+			g_SaveGame.current_level = 1;
         }
 
 		S_FadeToBlack();
@@ -334,7 +339,7 @@ void Final_Titiles_After_Last_Level()
 
 }
 
-int Game_Loop(int demo_mode)
+int GameLoop(int demo_mode)
 {
         //------------------------
         //мой код все оружие - начало
@@ -395,14 +400,14 @@ int Game_Loop(int demo_mode)
 
         Initialise_Camera();
 
-        game_over = Control_Phase(nframes, demo_mode);
+        game_over = ControlPhase(nframes, demo_mode);
 
         while (!game_over)
         {
                 // draw fase
-                nframes = Draw_Phase_Game();
+                nframes = DrawPhaseGame();
                 // control fase
-                game_over = Control_Phase(nframes, demo_mode);
+                game_over = ControlPhase(nframes, demo_mode);
 
         }
 
@@ -439,7 +444,7 @@ void Initialise_Camera()
         CalculateCamera();
 }
 
-int Control_Phase(int32_t nframes, int32_t demo_mode)
+int ControlPhase(int32_t nframes, int32_t demo_mode)
 {
         static int32_t frame_count = 0;
         const int32_t m_AnimationRate = 0x8000;
@@ -554,7 +559,7 @@ int Control_Phase(int32_t nframes, int32_t demo_mode)
                                                 {
                                                         CreateSaveGameInfo();
                                                         S_SaveGame(&g_SaveGame, g_InvExtraData[1]);
-                                                        Settings_Write(); // save keyboard config
+                                                        S_SaveSettings(); // save keyboard config
                                                 }
                                         }
                                         else
@@ -1000,6 +1005,7 @@ int32_t DrawPhaseCinematic()
         S_InitialisePolyList();
         //Output_ClearScreen();
         //добавить clear backbuffer
+		ClearBackBuffer();
         g_CameraUnderwater = false;
         for (int i = 0; i < g_RoomsToDrawCount; i++)
         {
@@ -1021,7 +1027,7 @@ int32_t DrawPhaseCinematic()
 }
 
 
-int Draw_Phase_Game()
+int DrawPhaseGame()
 {
         int result = 0;
 
@@ -1032,7 +1038,7 @@ int Draw_Phase_Game()
         DrawRooms(g_Camera.pos.room_number);
 
         //отображает health bar, др, патроны узи прочее
-        Overlay_DrawGameInfo();
+        DrawGameInfo();
 
         //выводит массив вершин (картинку) в бак буфер
         S_OutputPolyList();
@@ -1054,7 +1060,7 @@ void S_InitialisePolyList()
 
         surfacenum = 0;
 
-        Clear_BackBuffer();
+        ClearBackBuffer();
 }
 
 void DrawRooms(int16_t current_room)
@@ -1089,17 +1095,7 @@ void DrawRooms(int16_t current_room)
         //это будет список комнат для отрисовки
         GetRoomBounds(current_room);
 
-		/*
-        if (g_CameraUnderwater)
-        {
-                Create_Water_Palette();
-        }
-
-        if (!g_CameraUnderwater)
-        {
-                Create_Normal_Palette();
-        }
-		*/
+		ClearBackBuffer();
 
         if (g_Objects[O_LARA].loaded)
         {

@@ -73,6 +73,7 @@ void draw_poly_flat(short int *iptr)
     parm [eax] [edx] [ebx] \
     modify [eax edx ebx]
 	*/
+
 void draw_poly_trans(short int *iptr)
 {
         int colour;
@@ -81,7 +82,7 @@ void draw_poly_trans(short int *iptr)
         {
                 colour = *iptr;
 
-                transA(xgen_ymin, xgen_ymax, colour);
+				transA(xgen_ymin, xgen_ymax, colour);
 
                 
 				/*
@@ -602,8 +603,8 @@ void gtmap_persp32_fp(int ymin, int ymax, unsigned char *tptr)
         int x;
 
         dataptr = ((XBUF_PERSP_FP*)xbuffer) + ymin;
-        lineptr = (unsigned char*)phd_winptr + (ymin * g_PhdScrwidth);
-        for (ymax -= ymin; ymax > 0; ymax--, dataptr++, lineptr += g_PhdScrwidth)
+        lineptr = (unsigned char*)phd_winptr + (ymin * phd_scrwidth);
+        for (ymax -= ymin; ymax > 0; ymax--, dataptr++, lineptr += phd_scrwidth)
         {
                 start_x = dataptr->Xleft >> 16;
                 end_x = dataptr->Xright >> 16;
@@ -1036,8 +1037,8 @@ void gtmap_persp16_fp(int ymin, int ymax, unsigned char* tptr)
         int x;
 
         dataptr = ((XBUF_PERSP_FP *)xbuffer) + ymin;
-        lineptr = (unsigned char *)phd_winptr + (ymin * g_PhdScrwidth);
-        for (ymax -= ymin; ymax > 0; ymax--, dataptr++, lineptr += g_PhdScrwidth)
+        lineptr = (unsigned char *)phd_winptr + (ymin * phd_scrwidth);
+        for (ymax -= ymin; ymax > 0; ymax--, dataptr++, lineptr += phd_scrwidth)
         {
                 start_x = dataptr->Xleft >> 16;
                 end_x = dataptr->Xright >> 16;
@@ -1467,8 +1468,8 @@ void wgtmap_persp16_fp(int ymin, int ymax, char *tptr)
         int x;
 
         dataptr = ((XBUF_PERSP_FP *)xbuffer) + ymin;
-        lineptr = (unsigned char *)phd_winptr + (ymin * g_PhdScrwidth);
-        for (ymax -= ymin; ymax > 0; ymax--, dataptr++, lineptr += g_PhdScrwidth)
+        lineptr = (unsigned char *)phd_winptr + (ymin * phd_scrwidth);
+        for (ymax -= ymin; ymax > 0; ymax--, dataptr++, lineptr += phd_scrwidth)
         {
                 start_x = dataptr->Xleft >> 16;
                 end_x = dataptr->Xright >> 16;

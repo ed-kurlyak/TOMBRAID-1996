@@ -349,7 +349,7 @@ void Text_RemoveAll()
 }
 */
 
-void Text_Draw()
+void T_DrawText()
 {
         for (int i = 0; i < TEXT_MAX_STRINGS; i++)
         {
@@ -443,14 +443,19 @@ static void Text_DrawText(TEXTSTRING *textstring)
                         sprite_num = letter + 81;
                 }
 
+				/*
                 sx = Screen_GetRenderScale(x);
                 sy = Screen_GetRenderScale(y);
                 sh = Screen_GetRenderScale(textstring->scale.h);
                 sv = Screen_GetRenderScale(textstring->scale.v);
+				*/
 
-                Output_DrawScreenSprite2D(sx, sy, 0, sh, sv,
-                                                                  g_Objects[O_ALPHABET].mesh_index + sprite_num,
-                                                                  16 << 8, 0, 0);
+				sx = x;
+				sy = y;
+				sh = textstring->scale.h;
+				sv = textstring->scale.v;
+
+                S_DrawScreenSprite2d(sx, sy, 0, sh, sv, g_Objects[O_ALPHABET].mesh_index + sprite_num, 16 << 8, 0, 0);
 
                 if (letter == '(' || letter == ')' || letter == '$' || letter == '~')
                 {
@@ -490,21 +495,37 @@ static void Text_DrawText(TEXTSTRING *textstring)
 
         if (textstring->flags.background)
         {
-                sx = Screen_GetRenderScale(bxpos);
+			/*
+			    sx = Screen_GetRenderScale(bxpos);
                 sy = Screen_GetRenderScale(bypos);
                 sh = Screen_GetRenderScale(bwidth);
                 sv = Screen_GetRenderScale(bheight);
+				*/
 
-                S_Output_DrawScreenFBox(sx, sy, sh, sv);
+			sx = bxpos;
+			sy = bypos;
+			sh = bwidth;
+			sv = bheight;
+
+				//затемнение под текстом в меню Load/Save Game
+                S_DrawScreenFBox(sx, sy, sh, sv);
         }
 
         if (textstring->flags.outline)
         {
+			/*
                 sx = Screen_GetRenderScale(bxpos);
                 sy = Screen_GetRenderScale(bypos);
                 sh = Screen_GetRenderScale(bwidth);
                 sv = Screen_GetRenderScale(bheight);
+				*/
 
-                Output_DrawScreenBox(sx, sy, sh, sv);
+			sx = bxpos;
+			sy = bypos;
+			sh = bwidth;
+			sv = bheight;
+
+				//рамка вокруг текста Load/Save Game
+                S_DrawScreenBox(sx, sy, sh, sv);
         }
 }

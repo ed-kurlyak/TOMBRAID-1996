@@ -8,12 +8,12 @@
 
 _DATA segment use32 public 'DATA'
 
-        extern _g_PhdScrwidth:dword
+        extern _phd_scrwidth:dword
         extern _phd_winptr:dword
-        ;extern _g_PhdWinxmax:dword
-        extern _g_PhdWinwidth:dword
-        ;extern _phd_winheight:dword
-        ;extern _g_PhdSpriteInfo:dword
+			;extern _g_PhdWinxmax:dword
+        extern _phd_winwidth:dword
+			;extern _phd_winheight:dword
+			;extern _g_PhdSpriteInfo:dword
         extern _xbuffer:dword
         extern _gouraud_table:byte
         extern _depthq_table:byte
@@ -42,7 +42,7 @@ flatA_ PROC PUBLIC
                 mov             esi,eax
                 shl             esi,3
                 add     esi,offset[_xbuffer+2]        ; Get Address Xbuffer
-      imul    eax,[_g_PhdScrwidth]        ; ebp = Line Pointer
+      imul    eax,[_phd_scrwidth]        ; ebp = Line Pointer
                 add             eax,[_phd_winptr]
                 mov             ebp,eax
                 cld                                                                      ; Clear direction flag!
@@ -71,7 +71,7 @@ flatA_ PROC PUBLIC
 @bout_flatA:  mov             ecx,ebx                          ; copy to ecx
                 rep             stosb                        ; store ecx bytes
 @@nextl_flatA: add             esi,8                                            ; increment Xbuffer
-                add             ebp,DWORD PTR[_g_PhdScrwidth]     ; Add screen width to LinePtr
+                add             ebp,DWORD PTR[_phd_scrwidth]     ; Add screen width to LinePtr
                 dec             edx
                 jnz             @@lineloop_flatA
 @@exit_flatA: popad
@@ -106,7 +106,7 @@ transA_ PROC PUBLIC
                 shl             ebp,3
                 add             ebp,offset[_xbuffer+2]
 
-        imul    eax,[_g_PhdScrwidth]
+        imul    eax,[_phd_scrwidth]
                 add             eax,[_phd_winptr]
                 mov             [esp],eax                    ; [esp] = Line ptr
 
@@ -118,9 +118,9 @@ transA_ PROC PUBLIC
                 jns             @@x1ok_transA
                 xor             edi,edi
 @@x1ok_transA: movsx   ecx,WORD PTR[ebp+4]          ; ecx = Xright
-                cmp             ecx,DWORD PTR[_g_PhdWinwidth]
+                cmp             ecx,DWORD PTR[_phd_winwidth]
                 jle             @@x2ok_transA
-                mov             ecx,DWORD PTR[_g_PhdWinwidth]
+                mov             ecx,DWORD PTR[_phd_winwidth]
 @@x2ok_transA: sub             ecx,edi                                          ; ecx = Xdif
                 jle             @@nexline_transA
 
@@ -208,7 +208,7 @@ transA_ PROC PUBLIC
                 jnz             @@rout_transA
 
 @@nexline_transA:
-                mov             ebx,DWORD PTR[_g_PhdScrwidth]
+                mov             ebx,DWORD PTR[_phd_scrwidth]
                 add             ebp,8
                 add             [esp],ebx
                 dec             DWORD PTR[esp+T_YDIF]
@@ -245,7 +245,7 @@ gourA_ PROC PUBLIC
                 add             ecx,offset[_xbuffer]
                 mov             [esp+G_XBUF],ecx
 
-        imul    eax,[_g_PhdScrwidth]             ; get Screen Pointer
+        imul    eax,[_phd_scrwidth]             ; get Screen Pointer
                 add             eax,[_phd_winptr]                ;
                 mov             [esp+G_LPTR],eax
 
@@ -263,7 +263,7 @@ gourA_ PROC PUBLIC
 ;               jle             @@nexline_gourA
                 cmp             edi,ebx                                         ; if Xright<=Xleft Nextline
                 jge             @@nexline_gourA
-;               cmp             edi,[_g_PhdWinwidth]                     ; if Xleft>=Winwidth Nextline
+;               cmp             edi,[_phd_winwidth]                     ; if Xleft>=Winwidth Nextline
 ;               jge             @@nexline_gourA
 
                 mov             ecx,[eax+4]                             ; ecx = Gleft
@@ -283,7 +283,7 @@ gourA_ PROC PUBLIC
                 sub             ecx,edi                     ; ecx = Gleft + Xleft*Gadd
                 xor             edi,edi                     ; edi = Xleft = 0
 @@x1on_gourA:
-;               mov     edx,[_g_PhdWinwidth]          ; get winwidth in edx
+;               mov     edx,[_phd_winwidth]          ; get winwidth in edx
 ;               cmp             edx,ebp                                         ; if Winwidth<Xright
 ;               jge     @@x2on_gourA
 ;               mov             ebp,edx                                         ; Make Xright = Winwidth
@@ -393,7 +393,7 @@ gourA_ PROC PUBLIC
 
 
 @@nexline_gourA:
-                mov             eax,[_g_PhdScrwidth]              ; add Screen Width to Line Ptr.
+                mov             eax,[_phd_scrwidth]              ; add Screen Width to Line Ptr.
                 add             DWORD PTR[esp+G_XBUF],16 ; increment Xbuffer
                 add             [esp+G_LPTR],eax
                 dec             DWORD PTR[esp+G_YDIF]
@@ -437,7 +437,7 @@ gtmapA_ PROC PUBLIC
                 add             ecx,offset[_xbuffer]
                 mov             [esp+GTM_XBUF],ecx              ; save Xbuffer Ptr
 
-                imul    eax,[_g_PhdScrwidth]
+                imul    eax,[_phd_scrwidth]
                 add             eax,[_phd_winptr]
                 mov             [esp+GTM_LPTR],eax          ; save LinePtr
 
@@ -711,7 +711,7 @@ gtmapA_ PROC PUBLIC
                 jnz             @@rout_gtmapA
 
 @@nexline_gtmapA:
-                mov             eax,[_g_PhdScrwidth]
+                mov             eax,[_phd_scrwidth]
                 add             DWORD PTR[esp+GTM_XBUF],32
                 add             [esp+GTM_LPTR],eax
                 dec             DWORD PTR[esp+GTM_YDIF]
@@ -751,7 +751,7 @@ wgtmapA_        PROC PUBLIC
                 add             ecx,offset[_xbuffer]
                 mov             [esp+WGTM_XBUF],ecx                      ; get Xbuffer position
 
-                imul    eax,[_g_PhdScrwidth]
+                imul    eax,[_phd_scrwidth]
                 add             eax,[_phd_winptr]
                 mov             [esp+WGTM_LPTR],eax          ; save LinePtr
 
@@ -1060,7 +1060,7 @@ wgtmapA_        PROC PUBLIC
 
 
 @@nexline_wgtmapA:
-                mov             eax,[_g_PhdScrwidth]
+                mov             eax,[_phd_scrwidth]
                 add             DWORD PTR[esp+WGTM_XBUF],32
                 add             [esp+WGTM_LPTR],eax
                 dec             DWORD PTR[esp+WGTM_YDIF]

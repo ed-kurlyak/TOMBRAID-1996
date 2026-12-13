@@ -356,7 +356,7 @@ const TEXT_COLUMN_PLACEMENT *cols = g_Config.enable_cheats
                                 g_Config.input.layout ^= 1;
                                 Option_ControlUpdateText();
                                 Option_FlashConflicts();
-                                Settings_Write(); // write keyboard layout
+                                S_SaveSettings(); // write keyboard layout
                         }
                         else
                         {
@@ -530,7 +530,7 @@ const TEXT_COLUMN_PLACEMENT *cols = g_Config.enable_cheats
                         Text_AddOutline(m_TextA[m_KeyChange], 1);
                         m_KeyMode = 3;
                         Option_FlashConflicts();
-                        Settings_Write();
+                        S_SaveSettings();
                 }
                 break;
         }
@@ -544,7 +544,7 @@ const TEXT_COLUMN_PLACEMENT *cols = g_Config.enable_cheats
                 {
                         m_KeyMode = 0;
                         Option_FlashConflicts();
-                        Settings_Write();
+                        S_SaveSettings();
                 }
 
                 m_KeyMode = 0;

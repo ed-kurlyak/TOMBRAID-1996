@@ -30,6 +30,6 @@ void Text_AlignBottom(TEXTSTRING *textstring, int enable);
 int32_t Text_GetWidth(TEXTSTRING *textstring);
 void Text_Remove(TEXTSTRING *textstring);
 void Text_RemoveAll();
-void Text_Draw();
+void T_DrawText();
 
 #endif

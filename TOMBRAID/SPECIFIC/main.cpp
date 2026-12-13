@@ -38,26 +38,18 @@
 // SETUP START
 //***************************
 
-//---------------------------
-// SETUP PART #3 GAME TYPE - TR1/GOLD
+// SETUP PART #1 GAME TYPE - TR1/GOLD
 int GameType = VER_TR1;
 //int GameType = VER_TR1_GOLD;
 
-//---------------------------
-// SETUP PART #5 SCREEN RESOLUTION
-
-/*
-int SCREEN_WIDTH = 640;
-int SCREEN_HEIGHT = 480;
-*/
-
-// SETUP PART #5 CHEATS MODE
+// SETUP PART #2 CHEATS MODE
 // full ammo/medi
-//int g_CheatsMode = 1;
-int g_CheatsMode = 0;
+int g_CheatsMode = 1;
+//int g_CheatsMode = 0;
 
-//int g_ShowFPS = 1;
-int g_ShowFPS = 0;
+// SETUP PART #3 SHOW FPS
+int g_ShowFPS = 1;
+//int g_ShowFPS = 0;
 
 //***************************
 // SETUP END
@@ -101,7 +93,7 @@ int32_t g_RandControl = 0xD371F947;
 int32_t g_RandDraw = 0xD371F947;
 
 /*
-int Settings_Write()
+int S_SaveSettings()
 {
         char KeyBuff[13] = {0};
         char MusicVolume = g_Config.music_volume;
@@ -172,10 +164,10 @@ void Exit_message(char* message)
 }
 
 
-int Settings_Write()
+int S_SaveSettings()
 {
         //пока ничего не записываем
-        return 1;
+        //return 1;
 
                 FILE* file = fopen("settings.dat", "wb");
 
@@ -237,9 +229,11 @@ int Read_File_settings_dat()
         // graphics option
         fread(&Option_Graphics_Val, 4, 1, file);
 
-        // video mode flag
+        // video mode flag отвечает за установку разрешения экрана игре
+		// VideoMode_Flag2 = 0 значит 320x200
+		// VideoMode_Flag2 = 1 значит 640x480
         fread(&VideoMode_Flag2, 4, 1, file);
-
+		
         // game_sizer
         fread(&game_sizer, 8, 1, file);
 
@@ -450,10 +444,62 @@ void Get_Video_Modes_List()
         }
 }
 
-void Copy_EGA_VGA_Screen_To_Buff()
+void Copy_VGA_Screen_To_Buff(uint8_t* buffer)
 {
+	// Настройка Sequencer: Memory Mode
+	outp(0x3C4, 0x04);
+	outp(0x3C5, 0x06);
 
+	// Настройка Graphics Controller: Read Map Select
+	outp(0x3CE, 0x04);
+	outp(0x3CF, 0x02);
+
+	// Настройка Graphics Controller: Mode
+	outp(0x3CE, 0x05);
+	outp(0x3CF, 0x00);
+
+	// Настройка Graphics Controller: Miscellaneous
+	outp(0x3CE, 0x06);
+	outp(0x3CF, 0x05);
+
+	uint8_t* video_memory = (uint8_t*)0xA0000L;
+	//char* video_buffer = (char*)0xA0000L;
+
+	// Копирование 256 блоков по 16 байт.
+	// Из видеопамяти читается по 32 байта за итерацию.
+	for (int i = 0; i < 256; i++)
+	{
+		uint32_t* src = (uint32_t*)(video_memory + i * 32);
+		uint32_t* dst = (uint32_t*)(buffer + i * 16);
+
+		dst[0] = src[0];
+		dst[1] = src[1];
+		dst[2] = src[2];
+		dst[3] = src[3];
+	}
+
+	// Восстановление Sequencer: Memory Mode
+	outp(0x3C4, 0x04);
+	outp(0x3C5, 0x03);
+
+	// Восстановление Graphics Controller: Read Map Select
+	outp(0x3CE, 0x04);
+	outp(0x3CF, 0x00);
+
+	// Восстановление Graphics Controller: Mode
+	outp(0x3CE, 0x05);
+	outp(0x3CF, 0x10);
+
+	// Восстановление Graphics Controller: Miscellaneous
+	outp(0x3CE, 0x06);
+
+	uint8_t EGA_Switches = *(uint8_t*)0x487;
+	
+	uint8_t gc_value = (EGA_Switches & 2) ? 0x0A : 0x0E;
+
+	outp(0x3CF, gc_value);
 }
+
 
 #define VGA_INPUT_STATUS_1   0x3DA
 #define VGA_VSYNC_MASK 0x08
@@ -468,11 +514,67 @@ void Wait_For_Vsync()
         }
 }
 
-void Set_EGA_VGA_Stuff_2()
+void Copy_Buffer_To_VGA_Screen(uint8_t* buffer)
 {
+	// Настройка Sequencer: Map Mask
+	outp(0x3C4, 0x02);
+	outp(0x3C5, 0x04);
 
+	// Настройка Sequencer: Memory Mode
+	outp(0x3C4, 0x04);
+	outp(0x3C5, 0x06);
+
+	// Настройка Graphics Controller: Enable Set/Reset
+	outp(0x3CE, 0x01);
+	outp(0x3CF, 0x00);
+
+	// Настройка Graphics Controller: Mode
+	outp(0x3CE, 0x05);
+	outp(0x3CF, 0x00);
+
+	// Настройка Graphics Controller: Miscellaneous
+	outp(0x3CE, 0x06);
+	outp(0x3CF, 0x05);
+
+	// Настройка Graphics Controller: Bit Mask
+	outp(0x3CE, 0x08);
+	outp(0x3CF, 0xFF);
+
+	uint8_t* video_memory = (uint8_t*)0xA0000;
+
+	// Копирование 256 блоков по 16 байт.
+	// Из RAM читается 16 байт, в видеопамять записывается 32 байта.
+	for (int i = 0; i < 256; i++)
+	{
+		uint32_t* src = (uint32_t*)(buffer + i * 16);
+		uint32_t* dst = (uint32_t*)(video_memory + i * 32);
+
+		dst[0] = src[0];
+		dst[1] = src[1];
+		dst[2] = src[2];
+		dst[3] = src[3];
+	}
+
+	// Восстановление Sequencer: Map Mask
+	outp(0x3C4, 0x02);
+	outp(0x3C5, 0x03);
+
+	// Восстановление Sequencer: Memory Mode
+	outp(0x3C4, 0x04);
+	outp(0x3C5, 0x03);
+
+	// Восстановление Graphics Controller: Mode
+	outp(0x3CE, 0x05);
+	outp(0x3CF, 0x10);
+
+	// Восстановление Graphics Controller: Miscellaneous
+	outp(0x3CE, 0x06);
+
+	uint8_t EGA_Switches = *(uint8_t*)0x487;
+	uint8_t gc_value = (EGA_Switches & 2) ? 0x0A : 0x0E;
+
+	outp(0x3CF, gc_value);
 }
-
 
 
 
@@ -565,21 +667,16 @@ void Initialize_Stuff(Video_Description* v_desc, int val_sound)
     Sound_game_flag_val5 = val_sound;
         
 
-        v_desc->BackBuffer_for_3d_game = 0;
+	v_desc->BackBuffer_for_3d_game = 0;
         
-        /*
+        
     curr_video_mode_3_text_mode = Get_Current_Video_Mode();
 
-    if (curr_video_mode_3_text_mode != 3)
+
+    if (curr_video_mode_3_text_mode == 3)
     {
-        goto if_not_text_mode;
+		font_info_HEIGHT = Get_Font_Height_INT10h();
     }
-
-    font_info_HEIGHT = Get_Font_Height_INT10h();
-
-if_not_text_mode:
-
-*/
 
                 //tomb.exe вызов тут
     //sosTIMERInitSystem(_TIMER_DOS_RATE, _SOS_DEBUG_NORMAL);
@@ -592,64 +689,52 @@ if_not_text_mode:
         SetupCDSystem();
     }
 
-        //доработать этот код
-        /*
+	//------------------------------------------------
 
-    if (curr_video_mode_3_text_mode != 3)
-        goto label2;
+	if (curr_video_mode_3_text_mode == 3)
+	{
 
-    size = 0x1000;
+		uint8_t* screen_buffer = (uint8_t*)malloc(0x1000);
 
-    buffer = (unsigned char*)malloc(size);
+		Copy_VGA_Screen_To_Buff(screen_buffer);
 
-    //эффект когда после старта tomb.exe
-    //плавно исчезают буквы в текстовом режиме 
-    Copy_EGA_VGA_Screen_To_Buff();
+		uint8_t* buffer_end = screen_buffer + 0x1000;
 
-    begin = buffer;
-    end = buffer + size;
+		int counter = 0;
 
-    indx = 0;
+		while (counter < 8)
+		{
+			uint8_t* ptr = screen_buffer;
 
-    while (indx < 8)
-    {
-        ptr = begin;
+			if (ptr < buffer_end)
+			{
+				while (ptr < buffer_end)
+				{
+					*ptr <<= 1;
+					ptr++;
 
-        if (begin >= end)
-        {
-            goto skip_effect;
-        }
+					*ptr >>= 1;
+					ptr++;
+				}
+			}
 
-        while (ptr < end)
-        {
-            *ptr = static_cast<uint8_t>(*ptr << 1);
-            ptr++;
+			Wait_For_Vsync();
+			Wait_For_Vsync();
+			Wait_For_Vsync();
 
-            if (ptr >= end)
-            {
-                break;
-            }
+			counter++;
 
-            *ptr = static_cast<uint8_t>(*ptr >> 1);
-            ptr++;
-        }
+			Copy_Buffer_To_VGA_Screen(screen_buffer);
+		}
 
-    skip_effect:
-
-        Wait_For_Vsync();
-        Wait_For_Vsync();
-        Wait_For_Vsync();
-
-        indx++;
-        Set_EGA_VGA_Stuff_2();
-    }
-
-    free(buffer);
+		free(screen_buffer);
+	}
 
 
-label2:
 
-*/
+	//------------------------------------------------
+
+
 
         VESA_VideoModeParams_PTR = Allocate_Real_Mode_Buffer(0x100);
         Get_Video_Modes_List();
@@ -815,7 +900,7 @@ void phd_InitWindow(int x, int y, int width, int height, int nearz, int farz,
         char* winptr;
 
         // Вычисляем адрес начала окна в Back Buffer
-                winptr = ((char*)BackBuff + y * scrwidth + x);
+		winptr = ((char*)BackBuff + y * scrwidth + x);
 
         g_PhdWinxmax = width - 1;  // Maximum Window X coord
         g_PhdWinymax = height - 1; // Maximum Window Y coord
@@ -829,7 +914,7 @@ void phd_InitWindow(int x, int y, int width, int height, int nearz, int farz,
         Center_Y_Screen = height / 2;
 
         // Размеры исходного изображения
-        g_PhdScrwidth = scrwidth;
+        phd_scrwidth = scrwidth;
         phd_scrheight = scrheight; //нигде не используется
 
 
@@ -848,8 +933,12 @@ void phd_InitWindow(int x, int y, int width, int height, int nearz, int farz,
         int angle = view_angle * 0x5B; //0x5B это 91 в десятичной что значит 182 поделить на 2 (65536 / 360 = 182)
 
         int cos_value = phd_cos(angle);
-        cos_value *= Center_X_Screen;
-                //cos_value *= (scrwidth / 2);
+
+		
+		//ниже оригинальный код
+		//cos_value *= Center_X_Screen;
+		//ниже мой код для widescreen надо заменить на Center_Y_Screen
+		cos_value *= Center_Y_Screen;
 
         int sin_value = phd_sin(angle);
 
@@ -863,7 +952,6 @@ void phd_InitWindow(int x, int y, int width, int height, int nearz, int farz,
 
         // Указатель на матрицу преобразования
         g_PhdMatrixPtr = &m_MatrixStack[0];
-        
 }
 
 
@@ -1416,10 +1504,6 @@ void Wait_Picture_Palette_Transition()
 
 void My_Setup_Game()
 {
-        //Old_Key_Isr = _dos_getvect(KEYBOARD_INT);
-
-        //_dos_setvect(KEYBOARD_INT, Keyboard_Interrupt_Proc);
-
         //новое для ТР1
         Init_GameFlow();
 
@@ -1448,9 +1532,20 @@ void My_Setup_Game()
         g_Config.ui.bar_scale = 1.0f;
         g_Config.ui.text_scale = 1.0f;
         g_Config.healthbar_location = T1M_BL_TOP_LEFT;
-        g_Config.healthbar_color = 0;
+		g_Config.healthbar_color = 3;
         g_Config.airbar_location = T1M_BL_TOP_RIGHT;
         g_Config.airbar_color = 1;
+}
+
+void Final_CleanUp()
+{
+	free(g_GameMemory);
+	free(vid_desc.BackBuffer_for_3d_game);
+	Sound_UnInit();
+	Set_Video_Mode_INT10h(3);
+
+	printf("\n\nTomb Raider (c) Core Design. %s %s \n", "Oct 30 1996", "16:24:55");
+	printf("\n\nEd Kurlyak 2024-2026\n");
 }
 
 int main(void)
@@ -1459,11 +1554,37 @@ int main(void)
                 // это моя функция, функции нету в tomb.exe
                 My_Setup_Game();
                 //--------------------------------------------
-                
+
+				/*
+				если бы и титульные экраны, и сама игра всегда использовали одно и то же разрешение,
+				например 640 × 480, то достаточно было бы одной переменной — текущего видеорежима
+
+				VideoMode_Flag2 загружается из settings.dat
+				если VideoMode_Flag2 == 0 в игре разрешение 320x200
+				если VideoMode_Flag2 == 1 в игре разрешение 640x480
+				в титлах всегда разрешение 640x480
+				
+				Но может быть следующая ситуация :
+					
+					1. Пользователь выбрал для игры 320 × 200.
+					2. VideoMode_Flag2 = 0.
+					3. Игра переходит на титульный экран, которому обязательно нужно 640 × 480.
+					4. VideoMode_Flag1 меняется на 1, а VideoMode_Flag2 остаётся 0.
+					5. Пользователь начинает игру.
+					6. Игра видит, что VideoMode_Flag1 != VideoMode_Flag2, и переключается обратно на 320 × 200.
+
+					- VideoMode_Flag1 — текущий установленный видеорежим. Он может соответствовать режиму титульного
+						экрана (640×480) или игровому режиму (320×200 / 640×480).
+					- VideoMode_Flag2 — выбранный пользователем видеорежим для самой игры.
+						Он сохраняется в settings.dat.
+					
+					То есть VideoMode_Flag1 — фактический видеорежим всей видеосистемы.
+                */
+
                 m_DemoLevel = 1;
                 m_SoundIsActive = 1;
-                VideoMode_Flag1 = 0;
-                VideoMode_Flag2 = 0;
+                VideoMode_Flag1 = 0;	// какой видеорежим установлен сейчас
+                VideoMode_Flag2 = 0;	// какой видеорежим требуется использовать(настройка пользователя)
                 screen_sizer = 1.0;
                 game_sizer = 1.0;
 
@@ -1472,7 +1593,7 @@ int main(void)
                 InitialiseStartInfo();
                 S_FrontEndCheck(&g_SaveGame);
                 Read_File_settings_dat();
-                VideoMode_Flag1 = 0;
+				VideoMode_Flag1 = 0;
                                 
                                 Screen_ApplyResolution(1.0, 1);
 
@@ -1511,6 +1632,8 @@ int main(void)
 
                                 _dos_setvect(9, Keyboard_Interrupt_Proc);
                                 */
+
+								VideoMode_Flag1 = -1;
                 
                                 if (g_GameMemory)
                                 {
@@ -1550,7 +1673,7 @@ int main(void)
                         break;
 
                 case GF_START_GAME:
-						gf_option = Start_New_Game(gf_param);
+						gf_option = StartNewGame(gf_param);
                         break;
 
                 case GF_START_CINE:
@@ -1570,7 +1693,10 @@ int main(void)
                         break;
 
                 case GF_EXIT_GAME:
+
+						S_SaveSettings();
                         loop_continue = false;
+						
                         break;
 
                 default:
@@ -1578,15 +1704,9 @@ int main(void)
                 }
         }
 
-        //_dos_setvect(KEYBOARD_INT, Old_Key_Isr);
 
-        free(g_GameMemory);
-        //Delete_BackBuffer();
+		//функция очистки всего
+		Final_CleanUp();
 
-                //должна быть функция очистки всего
-                //Final_CleanUp
-
-        Sound_UnInit();
-
-        return 0;
+		return 0;
 }

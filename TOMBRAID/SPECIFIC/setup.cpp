@@ -21,6 +21,8 @@
 #include <string.h> //для memset
 #include <malloc.h> //для malloc
 
+//#include <dos.h> // для int86
+
 int Initialise_Level_Flags()
 {
         int result = 0;
@@ -33,7 +35,41 @@ int Initialise_Level_Flags()
         return result;
 }
 
+
+int FindNearestPaletteColor(int red, int green, int blue)
+{
+	red >>= 2;
+	green >>= 2;
+	blue >>= 2;
+
+	int minDistance = 0x40000;
+	int bestIndex = 0;
+
+	for (int i = 0; i < 256; i++)
+	{
+		int paletteRed = GameNormalPalette[i * 3 + 0];
+		int paletteGreen = GameNormalPalette[i * 3 + 1];
+		int paletteBlue = GameNormalPalette[i * 3 + 2];
+
+		int deltaRed = red - paletteRed;
+		int deltaGreen = green - paletteGreen;
+		int deltaBlue = blue - paletteBlue;
+
+		int distance = deltaRed * deltaRed + deltaGreen * deltaGreen + deltaBlue * deltaBlue;
+
+		if (distance < minDistance)
+		{
+			bestIndex = i;
+			minDistance = distance;
+		}
+	}
+
+	return bestIndex;
+}
+
+
 //функция для вычисления индекса ближайшего цвета в палитре
+/*
 int Compose_Colour(int inputR, int inputG, int inputB)
 {
         int closestIndex = 0; //изначально считаем ближайшим первый элемент
@@ -42,11 +78,11 @@ int Compose_Colour(int inputR, int inputG, int inputB)
         for (int i = 0; i < 256; ++i)
         {
                 //разница между входными цветами и цветами из палитры
-            /*
-                        float redDiff = (float)(inputR - GameNormalPalette[i].r);
-                float greenDiff = (float)(inputG - GameNormalPalette[i].g);
-                float blueDiff = (float)(inputB - GameNormalPalette[i].b);
-                                */
+            
+            //            float redDiff = (float)(inputR - GameNormalPalette[i].r);
+              //  float greenDiff = (float)(inputG - GameNormalPalette[i].g);
+                //float blueDiff = (float)(inputB - GameNormalPalette[i].b);
+                  
 
                         float redDiff = (float)(inputR - GameNormalPalette[i * 3 + 0]);
                         float greenDiff = (float)(inputG - GameNormalPalette[i * 3 + 1]);
@@ -54,8 +90,7 @@ int Compose_Colour(int inputR, int inputG, int inputB)
 
                         
                 //вычисление квадратичного расстояния
-                int distance =
-                        (int)(pow(redDiff, 2) + pow(greenDiff, 2) + pow(blueDiff, 2));
+                int distance =  (int)(pow(redDiff, 2) + pow(greenDiff, 2) + pow(blueDiff, 2));
 
                 //проверка на минимальное расстояние
                 if (distance < minDistance)
@@ -67,16 +102,62 @@ int Compose_Colour(int inputR, int inputG, int inputB)
 
         return closestIndex; //возвращаем индекс ближайшего цвета в палитре
 }
+*/
+
+
+/*
+//функция больше не нужна ее заменила ниже void InitializePaletteColors()
 
 void Init_Colours()
 {
         //синяя молния Тора в комнате Тора уровень Монастырь Св.Франциска
         //синяя молния уровень The Great Pyramid
-        ColorLighting1 = Compose_Colour(0, 0, 255);
+        ColorLighting1 = Compose_Colour(0, 0, 255);//112 число в палитре
         //белая линия на молнии Тора в комнате Тора уровень Монастырь Св.Франциска
         //белая линия на молнии уровень The Great Pyramid
-        ColorLighting2 = Compose_Colour(255, 255, 255);
+        ColorLighting2 = Compose_Colour(255, 255, 255);	//255 число в палитре
+	
+
 }
+
+*/
+
+
+void InitializePaletteColors()
+{
+	/*
+	word_CE960 = FindNearestPaletteColor(0, 0, 0);
+
+	word_CE962 = FindNearestPaletteColor(64, 64, 64);
+	*/
+
+	//белая линия на молнии Тора в комнате Тора уровень Монастырь Св.Франциска
+	//белая линия на молнии уровень The Great Pyramid
+	lighting_color_tor_white = FindNearestPaletteColor(255, 255, 255);
+
+	/*
+	word_CE966 = FindNearestPaletteColor(255, 0, 128);
+
+	word_CE968 = FindNearestPaletteColor(255, 0, 0);
+
+	word_CE96A = FindNearestPaletteColor(255, 0, 128);
+
+	word_CE978 = FindNearestPaletteColor(0, 0, 0);
+
+	word_CE97A = FindNearestPaletteColor(0, 0, 0);
+
+	word_CE97C = FindNearestPaletteColor(0, 0, 255);
+	*/
+
+	//синяя молния тора в монастырь святого франциска
+	//синяя молния уровень The Great Pyramid
+	lighting_color_tor_blue = FindNearestPaletteColor(0, 0, 255);
+
+	/*
+	word_CE980 = FindNearestPaletteColor(255, 0, 0);
+	*/
+}
+
 
 void Empty_Func(int val)
 {
@@ -99,7 +180,8 @@ void S_FadeToBlack()
 
 		Wait_Picture_Palette_Transition();
 
-		Clear_Back_Buffer();
+		//Clear_Back_Buffer();
+		ClearBackBuffer();
 
 		Copy_BackBuff_To_Screen();
 
@@ -181,7 +263,9 @@ int Initialise_Level(int LevelNum)
 
         InitialiseFXArray();
         InitialiseLOTArray();
-        Init_Colours();
+        //Init_Colours();
+		InitializePaletteColors();
+
         Text_Init();
         Overlay_Init();
 		
@@ -205,7 +289,7 @@ int Initialise_Level(int LevelNum)
                 g_Lara.request_gun_type = LGT_UNARMED;
                 //этих строчек кода нету в tomb.exe потом убрать
                 //вызов ниже есть в phd_InitWindow из tomb.exe
-                phd_AlterFOV(80 * PHD_DEGREE);
+                //phd_AlterFOV(80 * PHD_DEGREE);
 
         g_Camera.underwater = 0;
 
@@ -296,6 +380,16 @@ unsigned char Get_Current_Video_Mode()
 
 unsigned char Get_Font_Height_INT10h()
 {
+
+	union REGS regs;
+
+	regs.w.ax = 0x1130;
+	regs.h.bh = 6;
+
+	int386(0x10, &regs, &regs);
+
+	return regs.h.dl;
+
 	/*
     unsigned char font_Height;
 
@@ -437,7 +531,8 @@ Onto_Set_BackBuffer:
         vd->BackBuffer_for_3d_game = (unsigned char*)malloc(0x4B000);
     }
 
-    Clear_Back_Buffer();
+    //Clear_Back_Buffer();
+	ClearBackBuffer();
 
         //для режима 640 на 480 vd->VideoMode_Flag = 1
     if (selected_mode != 0x13)
@@ -916,10 +1011,12 @@ int Set_Video_Mode_640x480(int v_mode)
     return 1;
 }
 
+/*
 void Clear_Back_Buffer()
 {
 
 }
+*/
 
 int Setup_Mouse1()
 {
@@ -1254,7 +1351,8 @@ void IncreaseScreenSize(void)
 
     setup_screen_size();
 
-    Clear_Back_Buffer();
+    //Clear_Back_Buffer();
+	ClearBackBuffer();
     Copy_BackBuff_To_Screen();
 
 }
@@ -1269,7 +1367,8 @@ void DecreaseScreenSize(void)
 
     setup_screen_size();
 
-    Clear_Back_Buffer();
+    //Clear_Back_Buffer();
+	ClearBackBuffer();
     Copy_BackBuff_To_Screen();
 
 }

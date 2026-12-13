@@ -1,9 +1,14 @@
 #ifndef _SOUND_
 #define _SOUND_
 
-#define USE_SOS_LIBRARY
-#define DOS32
-#define WATCOM
+/*
+
+это есть сверху в main.cpp
+
+#define USE_SOS_LIBRARY 1
+#define DOS32 1
+#define WATCOM 1
+*/
 
 #include "types.h"
 

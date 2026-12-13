@@ -12,15 +12,18 @@ void Initialize_Screen();
 void __interrupt DOS_CtrlBreak_Handler();
 void __interrupt DOS_Critical_Error_Handler();
 
+
+
 int Initialise_Level_Flags();
 // int Initialise_Level(int LevelNum);
 int Initialise_Level(int LevelNum);
 void Initialise_Game_Flags();
-int Compose_Colour(int inputR, int inputG, int inputB);
+//int Compose_Colour(int inputR, int inputG, int inputB);
+int FindNearestPaletteColor(int red, int green, int blue);
 int Load_Level(int32_t LevelNum);
 
 unsigned char Get_Current_Video_Mode();
-unsigned char Get_Font_INT10h();
+unsigned char Get_Font_Height_INT10h();
 int sosTIMERInitSystem(int val1, int val2);
 void SetupCDSystem();
 int Set_Video_Mode_And_Allocate_Vid_Buff(Video_Description* vd);

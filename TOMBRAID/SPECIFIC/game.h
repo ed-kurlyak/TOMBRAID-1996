@@ -7,14 +7,14 @@
 void Final_Titiles_After_Last_Level();
 int Print_Final_Stats(int32_t level_num);
 int Print_Level_Stats(int32_t level_num);
-int Game_Loop(int demo_mode);
+int GameLoop(int demo_mode);
 void Initialise_Camera();
-int Control_Phase(int32_t nframes, int32_t demo_mode);
+int ControlPhase(int32_t nframes, int32_t demo_mode);
 void ReadJoystick();
 int Get_Key_State(int key);
 void Input_Update();
 //INPUT_STATE Input_GetDebounced(INPUT_STATE input);
-int Draw_Phase_Game();
+int DrawPhaseGame();
 int32_t DrawPhaseCinematic();
 void S_InitialisePolyList();
 void DrawRooms(int16_t current_room);

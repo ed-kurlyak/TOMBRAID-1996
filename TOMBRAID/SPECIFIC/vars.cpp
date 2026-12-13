@@ -190,7 +190,8 @@ unsigned char joy_fire;
 double game_sizer = 1.0;
 double screen_sizer = 1.0;
 uint32_t VideoMode_Flag2;
-uint32_t VideoMode_Flag1;
+//uint32_t VideoMode_Flag1;
+int32_t VideoMode_Flag1;
 uint32_t Option_Graphics_Val = 1; //perspective_distance = 0x3000000;
 
 int joy_x = 0;
@@ -216,7 +217,7 @@ TEXTSTRING* g_PassportText = NULL;
 
 //int32_t g_LevelNumTR;
 
-int32_t Game_Finished = 0;
+int32_t g_GameFinished = 0;
 
 //#include "inv.h"
 
@@ -263,8 +264,10 @@ int16_t g_InvMainQtys[24] = {
 
 GAMEFLOW g_GameFlow;
 
-int ColorLighting1 = 0;
-int ColorLighting2 = 0;
+//int ColorLighting1 = 0;
+//int ColorLighting2 = 0;
+int lighting_color_tor_white;
+int lighting_color_tor_blue;
 
 //-------------------------
 void (*g_EffectRoutines[])(ITEM_INFO *item) = {
@@ -338,6 +341,7 @@ float g_PhdWinymax;
 */
 
 int phd_winwidth;
+int phd_scrwidth;
 int phd_winheight;
 
 int Center_X_Screen;

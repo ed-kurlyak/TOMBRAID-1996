@@ -396,9 +396,9 @@ void draw_scaled_spriteC(short int *inptr)
 
 	x2 -= x1;
 	y2 -= y1;
-	pixptr = (unsigned char *)phd_winptr + (y1 + g_PhdWinymin) * g_PhdScrwidth +
+	pixptr = (unsigned char *)phd_winptr + (y1 + g_PhdWinymin) * phd_scrwidth +
 			 (x1 + g_PhdWinxmin);
-	pixadd = g_PhdScrwidth - x2;
+	pixadd = phd_scrwidth - x2;
 
 	if (dqptr == (unsigned char *)&depthq_table
 					 [16][0] /*&& !G_RenderInfo.tUse236Palette*/) // If DepthQ
@@ -428,6 +428,7 @@ void draw_scaled_spriteC(short int *inptr)
 			{
 				if ((pix = *(slptr + (u >> 16))))
 					*(pixptr) = *(dqptr + pix);
+					//* (pixptr) = pix;	//так отображение более качественное
 				u += uadd;
 				pixptr++;
 			}

@@ -31,7 +31,7 @@ specific\3D_LINE.obj &
 specific\sound.obj &
 specific\screen.obj &
 specific\SCALESPR.obj &
-specific\op_contrl.obj &
+specific\op_contr.obj &
 specific\3D_OUT.obj &
 specific\init.obj &
 specific\input.obj &
@@ -128,8 +128,8 @@ specific\3d_xouta.obj &
 hmi\SOSEZ.obj &
 hmi\PROFILE.obj
 
-tombraid.exe : $(OBJS)
-    wlink @c:\tombraid\link.lnk
+TOMBRAID.EXE : $(OBJS)
+    wlink @link.lnk
 
 specific\main.obj : specific\main.cpp
     wpp386 $(CFLAGS) -fo=specific\main.obj specific\main.cpp
@@ -221,8 +221,8 @@ specific\screen.obj : specific\screen.cpp
 specific\SCALESPR.obj : specific\SCALESPR.cpp
     wpp386 $(CFLAGS) -fo=specific\SCALESPR.obj specific\SCALESPR.cpp
 
-specific\op_contrl.obj : specific\op_contrl.cpp
-    wpp386 $(CFLAGS) -fo=specific\op_contrl.obj specific\op_contrl.cpp
+specific\op_contr.obj : specific\op_contr.cpp
+    wpp386 $(CFLAGS) -fo=specific\op_contr.obj specific\op_contr.cpp
 
 specific\3D_OUT.obj : specific\3D_OUT.cpp
     wpp386 $(CFLAGS) -fo=specific\3D_OUT.obj specific\3D_OUT.cpp

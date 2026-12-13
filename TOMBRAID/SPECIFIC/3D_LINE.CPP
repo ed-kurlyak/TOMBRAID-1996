@@ -77,7 +77,7 @@ void draw_poly_line(short int *iptr)
 		x2 = x1 + ((x2 - x1) * (g_PhdWinymax - y1)) / (y2 - y1);
 		y2 = g_PhdWinymax;
 	}
-	drawptr = phd_winptr + (g_PhdScrwidth * y1) + x1;
+	drawptr = phd_winptr + (phd_scrwidth * y1) + x1;
 	xdif = x2 - x1;
 	ydif = y2 - y1;
 	if (xdif || ydif) /*if x1<>x2 OR y1<>y2 then draw line*/
@@ -90,10 +90,10 @@ void draw_poly_line(short int *iptr)
 			xdif = -xdif;
 		}
 		if (ydif >= 0)
-			yadd = g_PhdScrwidth;
+			yadd = phd_scrwidth;
 		else
 		{
-			yadd = -g_PhdScrwidth;
+			yadd = -phd_scrwidth;
 			ydif = -ydif;
 		}
 		fraksum = 0;

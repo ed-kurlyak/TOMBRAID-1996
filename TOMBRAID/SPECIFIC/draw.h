@@ -50,7 +50,7 @@ void DrawSpriteItem(ITEM_INFO *item);
 void Output_DrawScreenSprite(int32_t sx, int32_t sy, int32_t z, int32_t scale_h,
 							 int32_t scale_v, int32_t sprnum, int16_t shade,
 							 uint16_t flags);
-void Output_DrawScreenSprite2D(int32_t sx, int32_t sy, int32_t z,
+void S_DrawScreenSprite2d(int32_t sx, int32_t sy, int32_t z,
 							   int32_t scale_h, int32_t scale_v, int32_t sprnum,
 							   int16_t shade, uint16_t flags, int32_t page);
 void Output_DrawSprite(int32_t x, int32_t y, int32_t z, int16_t sprnum,
@@ -59,10 +59,14 @@ void S_Output_DrawSprite(int16_t x1, int16_t y1, int16_t x2, int y2, int z,
 						 int sprnum, int shade);
 void Output_DrawUISprite(int32_t x, int32_t y, int32_t scale, int16_t sprnum,
 						 int16_t shade);
-void Output_DrawScreenBox(int32_t sx, int32_t sy, int32_t w, int32_t h);
-void S_Output_DrawScreenFBox(int32_t sx, int32_t sy, int32_t w, int32_t h);
+void S_DrawScreenBox(int32_t sx, int32_t sy, int32_t w, int32_t h);
+void S_DrawScreenFBox(int32_t sx, int32_t sy, int32_t w, int32_t h);
+
+/*
 void S_Output_DrawScreenFlatQuad(int32_t sx, int32_t sy, int32_t w, int32_t h,
 							   RGB888 color, int depth);
+*/
+
 void S_AnimateTextures(int32_t ticks);
 void CalcWibbleTable();
 void DrawEffect(int16_t fxnum);
@@ -74,6 +78,7 @@ void Output_DrawScreenLine(int32_t sx, int32_t sy, int32_t w, int32_t h,
 						   int color);
 void S_Output_DrawTriangle(VBUF2 *vertices, int vert_count, int depth);
 void S_Output_DrawLine(VBUF2 *vertices, int depth);
+void InsertLine(int x1, int y1, int x2, int y2, int depth, int color);
 void Output_DrawSpriteRel(int32_t x, int32_t y, int32_t z, int16_t sprnum,
 						  int16_t shade);
 int16_t* DrawRoomSprites(int16_t* obj_ptr, int32_t number);

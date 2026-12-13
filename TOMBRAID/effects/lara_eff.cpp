@@ -10,7 +10,7 @@ void LaraNormal(ITEM_INFO *item)
 	item->anim_number = AA_STOP;
 	item->frame_number = AF_STOP;
 	g_Camera.type = CAM_CHASE;
-	phd_AlterFOV(80 * PHD_DEGREE);
+	//phd_AlterFOV(80 * PHD_DEGREE);
 }
 
 void LaraHandsFree(ITEM_INFO *item)

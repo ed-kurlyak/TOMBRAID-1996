@@ -215,7 +215,7 @@ int32_t Display_Inventory(int inv_mode)
                 //копируем картинку на экран
                 DoInventoryPicture();
                 //новая функция в коде нету здесь в этом месте
-                //Clear_BackBuffer();
+                //ClearBackBuffer();
 
                 phd_PushMatrix();
                 phd_TranslateAbs(ring.ringpos.x, ring.ringpos.y, ring.ringpos.z);
@@ -338,8 +338,8 @@ int32_t Display_Inventory(int inv_mode)
 				//то открываешь инвентарь и слышно шум водопада
 				//если эту функцию ниже не закоментировать
                 //Sound_UpdateEffects();
-                Overlay_DrawFPSInfo();
-                Text_Draw();
+                DrawFPSInfo();
+                T_DrawText();
                 S_OutputPolyList();
                 m_InvNFrames = S_DumpScreen();
                 g_Camera.number_frames = m_InvNFrames;
@@ -870,7 +870,7 @@ int32_t Display_Inventory(int inv_mode)
                                 {
                                         CreateSaveGameInfo();
                                         S_SaveGame(&g_SaveGame, g_InvExtraData[1]);
-                                        Settings_Write(); //save keyboard config
+                                        S_SaveSettings(); //save keyboard config
                                         return GF_NOP;
                                 }
                         }
@@ -1139,11 +1139,11 @@ void DrawInventoryItem(INVENTORY_ITEM *inv_item)
                                                 (uint8_t)spr->sprnum);
                                         break;
                                 case SHAPE_BOX:
-                                        Output_DrawScreenBox(sx + spr->x, sy + spr->y, spr->param1,
+                                        S_DrawScreenBox(sx + spr->x, sy + spr->y, spr->param1,
                                                                                  spr->param2);
                                         break;
                                 case SHAPE_FBOX:
-                                        S_Output_DrawScreenFBox(sx + spr->x, sy + spr->y, spr->param1,
+                                        S_DrawScreenFBox(sx + spr->x, sy + spr->y, spr->param1,
                                                                                   spr->param2);
                                         break;
                                 }

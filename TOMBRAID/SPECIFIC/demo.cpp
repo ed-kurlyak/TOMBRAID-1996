@@ -80,7 +80,7 @@ int32_t StartDemo()
         Text_AlignBottom(txt, 1);
         Text_CentreH(txt, 1);
 
-        Game_Loop(1);
+        GameLoop(1);
 
         Text_Remove(txt);
 

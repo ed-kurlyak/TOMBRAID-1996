@@ -13,6 +13,8 @@ void Exit_message(char* message);
 
 void Palette_Transition_Func();
 
+void Final_CleanUp();
+
 //void  Keyboard_Interrupt_Proc();
 void __interrupt far Keyboard_Interrupt_Proc(void);
 
@@ -44,7 +46,7 @@ extern int GameType;
 //extern HINSTANCE g_hInst;
 //extern HWND g_hWnd;
 
-int Settings_Write();
+int S_SaveSettings();
 int Read_File_settings_dat();
 void S_SeedRandom();
 void Random_SeedDraw(int32_t seed);
@@ -55,9 +57,9 @@ void Check_CDRom();
 void Get_Video_Modes_List();
 int Run_DPMI_Interrupt_Get_Vesa(uint16_t ax);
 unsigned long Allocate_Real_Mode_Buffer(unsigned int size);
-void Copy_EGA_VGA_Screen_To_Buff();
+void Copy_VGA_Screen_To_Buff();
 void Wait_For_Vsync();
-void Set_EGA_VGA_Stuff_2();
+void Copy_Buffer_To_VGA_Screen();
 
 void Load_Picture(const char * filename, int val);
 void Copy_BackBuffer_To_Screen();

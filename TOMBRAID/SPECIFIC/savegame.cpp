@@ -109,12 +109,12 @@ void ModifyStartInfo(int32_t level_num)
                 start->costume = 0;
         }
 
-        //разобраться с Game_Finished
+        //разобраться с g_GameFinished
         //например игра закончена добавлено оружия 1234 в новой игре
         //потом уровень 13 Natla Mines все пропадает? или так же?
         //и после уровень 13 Natla Mines все так же 1234?
 
-        if (Game_Finished && level_num != g_GameFlow.gym_level_num)
+        if (g_GameFinished && level_num != g_GameFlow.gym_level_num)
         {
                 start->got_pistols = 1;
                 start->got_shotgun = 1;

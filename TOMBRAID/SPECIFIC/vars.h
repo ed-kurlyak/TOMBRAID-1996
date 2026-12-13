@@ -124,7 +124,8 @@ extern unsigned char joy_fire;
 extern double game_sizer;
 extern double screen_sizer;
 extern uint32_t VideoMode_Flag2;
-extern uint32_t VideoMode_Flag1;
+//extern uint32_t VideoMode_Flag1;
+extern int32_t VideoMode_Flag1;
 extern uint32_t Option_Graphics_Val;
 
 extern int perspective_distance;
@@ -144,7 +145,7 @@ extern TEXTSTRING* g_PassportText;
 
 //extern int32_t g_LevelNumTR;
 
-extern int32_t Game_Finished;
+extern int32_t g_GameFinished;
 
 extern GAMEFLOW g_GameFlow;
 
@@ -153,8 +154,12 @@ extern GAMEFLOW g_GameFlow;
 // extern int SCREEN_WIDTH;
 // extern int SCREEN_HEIGHT;
 
-extern int ColorLighting1;
-extern int ColorLighting2;
+//extern int ColorLighting1;
+//extern int ColorLighting2;
+
+extern int lighting_color_tor_white;
+extern int lighting_color_tor_blue;
+
 
 extern void (*g_EffectRoutines[])(ITEM_INFO *item);
 // extern void (*g_LaraControlRoutines[])(ITEM_INFO *item, COLL_INFO *coll);
@@ -188,7 +193,9 @@ extern float g_PhdWinxmax;
 extern float g_PhdWinymax;
 */
 
-extern int phd_winwidth;
+extern "C" int phd_winwidth;
+extern "C" int phd_scrwidth;
+//extern int phd_winwidth;
 extern int phd_winheight;
 
 extern int Center_X_Screen;

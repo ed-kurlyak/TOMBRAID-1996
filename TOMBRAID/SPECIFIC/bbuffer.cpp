@@ -182,7 +182,7 @@ void Create_BackBuffer()
         // Create_Normal_Palette();
 }
 
-void Clear_BackBuffer()
+void ClearBackBuffer()
 {
 
 		uint32_t width = vid_desc.Screen_Width;

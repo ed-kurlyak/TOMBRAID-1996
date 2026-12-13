@@ -4318,9 +4318,9 @@ void Output_DrawScreenSprite(int32_t sx, int32_t sy, int32_t z, int32_t scale_h,
         }
 }
 
-void Output_DrawScreenSprite2D(int32_t sx, int32_t sy, int32_t z,
-                                                           int32_t scale_h, int32_t scale_v, int32_t sprnum,
-                                                           int16_t shade, uint16_t flags, int32_t page)
+void S_DrawScreenSprite2d(int32_t sx, int32_t sy, int32_t z,
+							int32_t scale_h, int32_t scale_v, int32_t sprnum,
+							int16_t shade, uint16_t flags, int32_t page)
 {
         PHDSPRITESTRUCT *sprite = &g_PhdSpriteInfo[sprnum];
 
@@ -4329,10 +4329,9 @@ void Output_DrawScreenSprite2D(int32_t sx, int32_t sy, int32_t z,
         int32_t y1 = sy + (scale_v * sprite->y1 / PHD_ONE);
         int32_t y2 = sy + (scale_v * sprite->y2 / PHD_ONE);
 
-        if (x2 >= 0 && y2 >= 0 && x1 < phd_winwidth &&
-                y1 < phd_winheight)
+        if (x2 >= 0 && y2 >= 0 && x1 < phd_winwidth && y1 < phd_winheight)
         {
-                S_Output_DrawSprite(x1, y1, x2, y2, z, sprnum, 0);
+                S_Output_DrawSprite(x1, y1, x2, y2, z, sprnum, shade);
         }
 }
 
@@ -4443,7 +4442,7 @@ void Output_DrawUISprite(int32_t x, int32_t y, int32_t scale, int16_t sprnum,
         }
 }
 
-void Output_DrawScreenBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
+void S_DrawScreenBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
 {
 
         // RGB888 rgb_border_light = Output_GetPaletteColor(15);
@@ -4461,7 +4460,7 @@ void Output_DrawScreenBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
         Output_DrawScreenLine(sx, h + sy + 1, 0, -1 - h, rgb_border_dark);
 }
 
-void S_Output_DrawScreenFBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
+void S_DrawScreenFBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
 {
         // S_Output_DrawTranslucentQuad(sx, sy, sx + w, sy + h);
 
@@ -4470,12 +4469,13 @@ void S_Output_DrawScreenFBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
 
         sort[0] = (int32_t)info;
         sort[1] = 1200; // depth исправить как в ТР1
+		//sort[1] = 25;
 
         sort3dptr += 2;
 
         info[0] = 7; // draw routine flat transparent shaded poly
 
-        // info[1] = Compose_Colour(30, 30, 30); //color исправить как в ТР1
+        //info[1] = FindNearestPaletteColor(30, 30, 30); //color исправить как в ТР1
         info[1] = 24;
         info[2] = 4; // num coords
 
@@ -4498,6 +4498,11 @@ void S_Output_DrawScreenFBox(int32_t sx, int32_t sy, int32_t w, int32_t h)
         surfacenum++;
 }
 
+/*
+
+функция больше не нужна использовалась для рисования health air enemy bars ее заменила InsertLine
+
+
 void S_Output_DrawScreenFlatQuad(int32_t sx, int32_t sy, int32_t w, int32_t h,
                                                            RGB888 color, int depth)
 {
@@ -4514,6 +4519,7 @@ void S_Output_DrawScreenFlatQuad(int32_t sx, int32_t sy, int32_t w, int32_t h,
         info[0] = 5; // draw routine flat shaded poly
 
         info[1] = Compose_Colour(color.r, color.g, color.b); // color
+		//info[1] = 24;
         info[2] = 4;                                                                             // num coords
 
         info[3] = sx;
@@ -4534,6 +4540,8 @@ void S_Output_DrawScreenFlatQuad(int32_t sx, int32_t sy, int32_t w, int32_t h,
 
         surfacenum++;
 }
+
+*/
 
 void S_AnimateTextures(int32_t ticks)
 {
@@ -4674,7 +4682,8 @@ void S_Output_DrawLightningSegment(int x1, int y1, int z1, int thickness1,
                 S_Output_DrawTriangle(vertices, num, depth);
         }
 
-        //рисуем белую линию посредине молнии Тора
+		//рисуем белую линию посредине молнии Тора
+		/*
         vertices[0].x = (float)(thickness1 / 2 + x1);
         vertices[0].y = (float)y1;
         // vertices[0].z = depth;
@@ -4686,6 +4695,19 @@ void S_Output_DrawLightningSegment(int x1, int y1, int z1, int thickness1,
         vertices[1].g = (float)ColorLighting2; // Compose_Colour(255, 255, 255);
 
         S_Output_DrawLine(vertices, depth);
+		*/
+
+		//рисуем белую линию посредине молнии Тора
+
+		int Lx1 = (float)(thickness1 / 2 + x1);
+		int Ly1 = (float)y1;
+
+		int Lx2 = (float)(thickness2 / 2 + x2);
+		int Ly2 = (float)y2;
+
+		//InsertLine(Lx1, Ly1, Lx2, Ly2, depth - 2, ColorLighting2);
+		//InsertLine(Lx1, Ly1, Lx2, Ly2, depth - 2, 255);
+		InsertLine(Lx1, Ly1, Lx2, Ly2, depth - 2, lighting_color_tor_white);
 }
 
 void Output_DrawScreenLine(int32_t sx, int32_t sy, int32_t w, int32_t h,
@@ -4705,7 +4727,9 @@ void Output_DrawScreenLine(int32_t sx, int32_t sy, int32_t w, int32_t h,
         // vertices[1].z = depth;
         vertices[1].g = (float)color; // Compose_Colour(255, 255, 255);
 
-        S_Output_DrawLine(vertices, 0);
+        //S_Output_DrawLine(vertices, 0);
+
+		InsertLine(sx, sy, sx + w, sy + h, 0, color);
 }
 
 void S_Output_DrawTriangle(VBUF2 *vertices, int vert_count, int depth)
@@ -4719,7 +4743,8 @@ void S_Output_DrawTriangle(VBUF2 *vertices, int vert_count, int depth)
         sort3dptr += 2;
 
         info[0] = 6;                      // tex->drawtype;
-        info[1] = ColorLighting1; // color tex->tpage;
+		//info[1] = 112;			// ColorLighting1; // color tex->tpage; проверить в tomb.exe какое число может не 112
+		info[1] = lighting_color_tor_blue;
         info[2] = vert_count;
 
         info += 3;
@@ -4742,7 +4767,12 @@ void S_Output_DrawTriangle(VBUF2 *vertices, int vert_count, int depth)
         surfacenum++;
 }
 
-void S_Output_DrawLine(VBUF2 *vertices, int depth)
+
+
+/*
+функция больше не нужна ее заменила void InsertLine() ниже
+
+void S_Output_DrawLine(VBUF2* vertices, int depth)
 {
         int32_t *sort = sort3dptr;
         int16_t *info = info3dptr;
@@ -4766,6 +4796,36 @@ void S_Output_DrawLine(VBUF2 *vertices, int depth)
 
         surfacenum++;
 }
+*/
+
+//функция из RE tomb.exe
+//аналогичная функция
+//void S_Output_DrawLine(VBUF2* vertices, int depth)
+//выше позже убрать и переделать под InsertLine
+void InsertLine(int x1, int y1, int x2, int y2, int depth, int color)
+{
+	int32_t* sort = sort3dptr;
+	int16_t* info = info3dptr;
+
+	sort[0] = (int32_t)info;
+	sort[1] = depth;
+
+	sort3dptr += 2;
+
+	info[0] = 4; // tex->drawtype;
+	info[1] = (short int)x1;
+	info[2] = (short int)y1;
+	info[3] = (short int)x2;
+	info[4] = (short int)y2;
+	info[5] = (short int)color;
+
+	info += 6;
+
+	info3dptr = info;
+
+	surfacenum++;
+}
+
 
 void Output_DrawSpriteRel(int32_t x, int32_t y, int32_t z, int16_t sprnum,
                                                   int16_t shade)

@@ -13,13 +13,16 @@ void Overlay_Init();
 
 //int32_t Screen_GetRenderScaleGLRage(int32_t unit);
 
-void Overlay_DrawHealthBar();
-void Overlay_DrawAirBar();
-// void Overlay_DrawEnemyBar();
-// void Overlay_DrawAmmoInfo();
-void Overlay_DrawPickups();
-void Overlay_DrawFPSInfo();
-void Overlay_DrawGameInfo();
+void S_DrawHealthBar(int health);
+void DrawHealthBar();
+void S_DrawAirBar(int health);
+void DrawAirBar();
+void DrawEnemyBar();
+void S_DrawEnemyBar(int health, int amount_health);
+// void DrawAmmoInfo();
+void DrawPickups();
+void DrawFPSInfo();
+void DrawGameInfo();
 
 void Overlay_AddPickup(int16_t object_num);
 

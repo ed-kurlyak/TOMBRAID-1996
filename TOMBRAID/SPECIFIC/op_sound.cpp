@@ -97,7 +97,7 @@ void Option_Sound(INVENTORY_ITEM *inv_item)
 			g_IDCount = 10;
 			sprintf(buf, "| %2d", g_Config.music_volume);
 			Text_ChangeText(m_Text[TEXT_MUSIC_VOLUME], buf);
-			Settings_Write();
+			S_SaveSettings();
 		}
 		else if (g_Input & IN_RIGHT && g_Config.music_volume < 10)
 		{
@@ -106,7 +106,7 @@ void Option_Sound(INVENTORY_ITEM *inv_item)
 			g_IDCount = 10;
 			sprintf(buf, "| %2d", g_Config.music_volume);
 			Text_ChangeText(m_Text[TEXT_MUSIC_VOLUME], buf);
-			Settings_Write();
+			S_SaveSettings();
 		}
 
 		if (g_Input & IN_LEFT || g_Input & IN_RIGHT)
@@ -124,7 +124,7 @@ void Option_Sound(INVENTORY_ITEM *inv_item)
 			g_IDCount = 10;
 			sprintf(buf, "} %2d", g_Config.sound_volume);
 			Text_ChangeText(m_Text[TEXT_SOUND_VOLUME], buf);
-			Settings_Write();
+			S_SaveSettings();
 		}
 		else if (g_Input & IN_RIGHT && g_Config.sound_volume < 10)
 		{
@@ -133,7 +133,7 @@ void Option_Sound(INVENTORY_ITEM *inv_item)
 			g_IDCount = 10;
 			sprintf(buf, "} %2d", g_Config.sound_volume);
 			Text_ChangeText(m_Text[TEXT_SOUND_VOLUME], buf);
-			Settings_Write();
+			S_SaveSettings();
 		}
 
 		if (g_Input & IN_LEFT || g_Input & IN_RIGHT)

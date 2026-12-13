@@ -7,6 +7,7 @@
 #include "init.h"
 #include "setup.h"
 #include "vars.h"
+#include "inv.h"
 
 //int g_LevelLoaded;
 
@@ -619,7 +620,7 @@ void Init_GameFlow()
 
 #include <stdlib.h> //debug printf()
 
-int Start_New_Game(int LevelNum)
+int StartNewGame(int LevelNum)
 {
 
         int32_t result = 0;
@@ -627,6 +628,8 @@ int Start_New_Game(int LevelNum)
                 
         if (GameType == VER_TR1)
         {
+
+			if(LevelNum < 0x0F) //всего 15 игровых уровней игры
 
                 switch (LevelNum)
                 {
@@ -655,7 +658,6 @@ int Start_New_Game(int LevelNum)
                         break;
 
                 default:
-                        Play_FMV_Init_Malloc(0, 0);
                         break;
                 }
 
@@ -675,71 +677,67 @@ int Start_New_Game(int LevelNum)
                 Initialise_Level_Flags();
         }
 
-
         if (!Initialise_Level(LevelNum))
         {
                 g_CurrentLevel = 0;
 
-                return 256;
+                return 256;	//GF_EXIT_TO_TITLE
         }
 
+		result = GameLoop(0);
 
-
-
-		result = Game_Loop(0);
+		if (result == 0x100)
+		{
+			return 0x100;	//GF_EXIT_TO_TITLE
+		}
 
         // level complete
-        if (g_LevelComplete)
+        if (g_LevelComplete !=0)
         {
-                /*
-                if (g_CurrentLevel == 0)
-                {
-                        return GF_EXIT_TO_TITLE;
-                }
-                else
-                */
-                {
-                        return g_CurrentLevel | GF_LEVEL_COMPLETE;
-                }
+			if (g_CurrentLevel == 0)
+			{
+				S_FadeToBlack();
+				return 0x100;	//GF_EXIT_TO_TITLE
+			}
+
+			S_FadeInInventory(1);
+
+			return g_CurrentLevel | GF_LEVEL_COMPLETE;
+
         }
 
 		S_FadeToBlack();
 
-        // if (result == 1)
-        {
-                switch (g_InvChosen)
-                {
-                case O_PASSPORT_OPTION:
+		if (g_InvChosen == 0)
+		{
+			return 0x100;	//GF_EXIT_TO_TITLE
+		}
 
-                        if (g_InvExtraData[0] == 0)
+        switch (g_InvChosen)
+        {
+        case O_PASSPORT_OPTION:
+
+                if (g_InvExtraData[0] == 0)
+                {
+                        // page 1: load game
+                        // InitialiseStartInfo();
+                        S_LoadGame(&g_SaveGame, g_InvExtraData[1]);
+                        //g_LevelNumTR = 21; // 21 значит saved level
+                        //return GF_START_GAME | g_InvExtraData[1];
+						return 0x15;
+                }
+                else if (g_InvExtraData[0] == 1)
+                {
+                        // page 1: save game, or new game in gym
+                        // if (g_CurrentLevel == g_GameFlow.gym_level_num)
                         {
-                                // page 1: load game
                                 // InitialiseStartInfo();
-                                S_LoadGame(&g_SaveGame, g_InvExtraData[1]);
-                                //g_LevelNumTR = 21; // 21 значит saved level
-                                //return GF_START_GAME | g_InvExtraData[1];
-								return 0x15;
-                        }
-                        else if (g_InvExtraData[0] == 1)
-                        {
-                                // page 1: save game, or new game in gym
-                                // if (g_CurrentLevel == g_GameFlow.gym_level_num)
-                                {
-                                        // InitialiseStartInfo();
-                                        return GF_START_GAME | g_GameFlow.first_level_num;
-                                        // return 1;
-                                }
-                        }
-                        else
-                        {
-                                // page 3: exit to title
-                                return GF_EXIT_TO_TITLE;
+                                return GF_START_GAME | g_GameFlow.first_level_num;
+                                // return 1;
                         }
                 }
+				//g_InvExtraData[0] == 2 это в игре Exit To Titles
         }
 
-        if (result == 256)
-                return result;
-
-        return result;
+		return 0x100;	//Exit To Titles GF_EXIT_TO_TITLE
 }

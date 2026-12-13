@@ -257,6 +257,6 @@ void Option_Graphics(INVENTORY_ITEM *inv_item)
 			Text_Remove(m_Text[i]);
 			m_Text[i] = NULL;
 		}
-		// Settings_Write();
+		// S_SaveSettings();
 	}
 }

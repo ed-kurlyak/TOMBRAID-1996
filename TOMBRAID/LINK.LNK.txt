@@ -1,6 +1,6 @@
 system dos4g
 option stack=262144
-name tombraid.exe
+name TOMBRAID.EXE
 
 file specific\main.obj
 file specific\overlay.obj
@@ -32,7 +32,7 @@ file specific\3D_LINE.obj
 file specific\sound.obj
 file specific\screen.obj
 file specific\SCALESPR.obj
-file specific\op_contrl.obj
+file specific\op_contr.obj
 file specific\3D_OUT.obj
 file specific\init.obj
 file specific\input.obj

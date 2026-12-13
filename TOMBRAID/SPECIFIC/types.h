@@ -1375,6 +1375,17 @@ typedef enum GAMEFLOW_LEVEL_TYPE
         GFL_CURRENT = 6, // legacy level type for reading TombATI's savegames
 } GAMEFLOW_LEVEL_TYPE;
 
+
+/*
+GF_START_CINE        = 1 << 6 = 64  = 0x40,
+GF_START_FMV         = 2 << 6 = 128 = 0x80,
+GF_START_DEMO        = 3 << 6 = 192 = 0xC0,
+GF_EXIT_TO_TITLE     = 4 << 6 = 256 = 0x100,
+GF_LEVEL_COMPLETE    = 5 << 6 = 320 = 0x140,
+GF_EXIT_GAME         = 6 << 6 = 384 = 0x180,
+GF_START_SAVED_GAME  = 7 << 6 = 448 = 0x1C0,
+*/
+
 typedef enum GAMEFLOW_OPTION
 {
         GF_NOP_BREAK = -2,

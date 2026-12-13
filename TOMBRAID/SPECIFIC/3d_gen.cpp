@@ -87,13 +87,14 @@ void phd_RotateLight(int16_t pitch, int16_t yaw)
 					   W2V_SHIFT;
 }
 
+
 void phd_AlterFOV(PHD_ANGLE fov)
 {
 	// In places that use GAME_FOV, it can be safely changed to user's choice.
 	// But for cinematics, the FOV value chosen by devs needs to stay
 	// unchanged, otherwise the game renders the low camera in the Lost Valley
 	// cutscene wrong.
-
+	
 	/*
 	if (g_Config.fov_vertical)
 	{
@@ -115,4 +116,19 @@ void phd_AlterFOV(PHD_ANGLE fov)
 	g_PhdPersp = ((480 / 2) * c) / s;
 	*/
 
+
+	//для widescreen надо phd_winheight а не phd_winwidth
+	int halfWidth = phd_winheight / 2;
+	//int halfWidth = phd_winwidth / 2;
+
+	int cosValue = phd_cos(fov / 2);
+	cosValue *= halfWidth;
+
+	int sinValue = phd_sin(fov / 2);
+
+	g_PhdPersp = cosValue / sinValue;
+
+
+
 }
+
