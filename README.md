@@ -6,6 +6,6 @@ This project source code is as close as possible to the original Core Design tom
 
 ## Recommended Build Environment
 
-Project for Watcom C/C++ 10.6, with Windows as the host platform and MS-DOS as the target platform, you should install Watcom 10.6 into WATCOM10 folder and built using build_win32.bat.
+Project for Watcom C/C++ 10.6, with Windows as the host platform and MS-DOS as the target platform, you should install Watcom 10.6 into C:\WATCOM10 folder and built using build_win32.bat.
 
 <img src="https://github.com/ed-kurlyak/TOMBRAID-1996/blob/main/pics/tomb1.png" alt="Lara Croft Tomb Raider 1 image">
