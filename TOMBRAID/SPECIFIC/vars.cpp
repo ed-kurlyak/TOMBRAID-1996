@@ -10,6 +10,15 @@
 
 #include <i86.h> //для прерывания int386x
 
+int fade_value = 0x100000;
+int fade_limit = 0x100000;
+int fade_adder = 0x8000;
+
+const char* pcx_string = ".pcx";
+char path_buff[128] = { 0 };
+char char_disk_letter;
+int picture_file_size = 0;
+
 VBEInfoBlock_VESA_BLOCK vesa_info = { 0 };
 
 int Bool_Level_Loaded = 0;
@@ -104,7 +113,7 @@ uint8_t Flag_Modify_Palette = 0;
 
 int ScreenSizeInBytes_WidthXHeight = 0;
 
-unsigned char* BackBuffer_for_2d_pictures = 0;
+unsigned char* Buffer_for_load_pictures = 0;
 
 
 int water_variable = 0;
@@ -121,8 +130,8 @@ RGB888 GameNormalPalette[256];
 RGB888 GameWaterPalette[256];
 */
 
-unsigned char GameNormalPalette[256 * 3];
-unsigned char GameWaterPalette[256 * 3];
+unsigned char GameNormalPalette[256 * 3] = { 0 };
+unsigned char GameWaterPalette[256 * 3] = { 0 };
 
 
 int bytes_per_pixel = 1;

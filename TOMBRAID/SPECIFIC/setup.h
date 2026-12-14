@@ -39,8 +39,6 @@ void Setup_Mouse2();
 void Screen_ApplyResolution(double in_screen_size, int requested_video_mode);
 int Switch_Video_Mode();
 void setup_screen_size();
-//void palette_manipulations(Color_Palette* pal);
-void palette_manipulations(uint32_t frames, uint8_t* new_palette);
 int Check_Video_Mode_List(uint16_t mode);
 //void Get_Vid_Mode_Params();//(VBE_ModeInfo* v_param, int v_mode);
 int Get_Vid_Mode_Params(VBEInfoBlock_VESA_BLOCK* info);

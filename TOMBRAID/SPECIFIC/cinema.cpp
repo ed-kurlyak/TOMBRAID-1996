@@ -32,12 +32,15 @@
 
 static const int32_t m_CinematicAnimationRate = 0x8000;
 
+/*
 int32_t  Play_Cinematic(int32_t level_num)
 {
-	StartCinematic(level_num);
-	CinematicLoop();
-	return StopCinematic(level_num);
+	return StartCinematic(level_num);
+	//CinematicLoop();
+	//return StopCinematic(level_num);
+
 }
+*/
 
 int32_t StartCinematic(int32_t level_num)
 {
@@ -81,31 +84,51 @@ int32_t StartCinematic(int32_t level_num)
 
     g_CineFrame = 0;
 
-    return GF_NOP;
-}
+    //return GF_NOP;
 
-int32_t CinematicLoop()
-{
-    DoCinematic(2);
-    DrawPhaseCinematic();
-    int32_t nframes;
-    do {
-        nframes = DrawPhaseCinematic();
-    } while (!DoCinematic(nframes));
-    return GF_NOP;
-}
+	DoCinematic(2);
+	DrawPhaseCinematic();
+	int32_t nframes;
+	do {
+		nframes = DrawPhaseCinematic();
+	} while (!DoCinematic(nframes));
 
-int32_t StopCinematic(int32_t level_num)
-{
-    //Music_Stop();
-    Sound_StopAllSamples();
+	//Music_Stop();
+	Sound_StopAllSamples();
 
-    g_LevelComplete = 1;
-    //S_FadeInInventory(1);
+	g_LevelComplete = 1;
+	S_FadeInInventory(1);
 	g_CurrentLevel = level_num;
 
-    return level_num | GF_LEVEL_COMPLETE;
+	return level_num | GF_LEVEL_COMPLETE;
 }
+
+/*
+int32_t CinematicLoop()
+{
+	DoCinematic(2);
+	DrawPhaseCinematic();
+	int32_t nframes;
+	do {
+		nframes = DrawPhaseCinematic();
+	} while (!DoCinematic(nframes));
+    return GF_NOP;
+}
+*/
+
+/*
+int32_t StopCinematic(int32_t level_num)
+{
+	//Music_Stop();
+	Sound_StopAllSamples();
+
+	g_LevelComplete = 1;
+	S_FadeInInventory(1);
+	g_CurrentLevel = level_num;
+
+	return level_num | GF_LEVEL_COMPLETE;
+}
+*/
 
 void InitCinematicRooms()
 {

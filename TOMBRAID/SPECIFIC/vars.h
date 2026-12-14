@@ -22,6 +22,16 @@
 #include "types.h"
 #include "main.h"
 
+extern int fade_value;
+extern int fade_limit;
+extern int fade_adder;
+
+
+extern const char* pcx_string;
+extern char path_buff[128];
+extern char char_disk_letter;
+extern int picture_file_size;
+
 extern VBEInfoBlock_VESA_BLOCK vesa_info;
 
 extern int Bool_Level_Loaded;
@@ -60,7 +70,7 @@ extern uint8_t Flag_Modify_Palette;
 
 extern int ScreenSizeInBytes_WidthXHeight;
 
-extern unsigned char* BackBuffer_for_2d_pictures;
+extern unsigned char* Buffer_for_load_pictures;
 
 extern int water_variable;
 

@@ -66,6 +66,7 @@ void S_FadeOutInventory(int32_t fade);
 
 void S_SoundVolume(int Volume);
 void DoInventoryPicture();
+void S_CopyScreenToBuffer();
 void S_FinishInventory();
 
 int32_t Display_Inventory(int inv_mode);

@@ -1,0 +1,1 @@
+copy LINK.LNK LINK.LNK.MY.TXT

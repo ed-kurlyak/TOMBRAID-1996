@@ -8,6 +8,9 @@
 
 #include "types.h"
 
+void* Load_File(const char* filename, void* mem_file_pointer, int flags);
+int Draw_Picture_To_Backbuffer(void* mem, uint8_t* picture);
+
 void Error_MSG();
 void Exit_message(char* message);
 
@@ -61,7 +64,7 @@ void Copy_VGA_Screen_To_Buff();
 void Wait_For_Vsync();
 void Copy_Buffer_To_VGA_Screen();
 
-void Load_Picture(const char * filename, int val);
+void Load_Picture(const char* pictureFileName);
 void Copy_BackBuffer_To_Screen();
 void Prepare_Palette_Transition(uint32_t duration, uint8_t* target);
 

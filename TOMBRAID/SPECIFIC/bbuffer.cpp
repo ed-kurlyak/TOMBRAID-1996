@@ -185,45 +185,15 @@ void Create_BackBuffer()
 void ClearBackBuffer()
 {
 
-		uint32_t width = vid_desc.Screen_Width;
-		uint32_t height = vid_desc.Screen_Height;
+	uint32_t width = vid_desc.Screen_Width;
+	uint32_t height = vid_desc.Screen_Height;
 
-		int Kolichestvo_byte_per_pixel = 1;
+	int Kolichestvo_byte_per_pixel = 1;
 
-		uint32_t size = width * height * Kolichestvo_byte_per_pixel;
-		//size >>= 2;
+	uint32_t size = width * height * Kolichestvo_byte_per_pixel;
 
-		//uint32_t* buffer = (uint32_t*) * (uint32_t*)& offset_vid_desc[5];
-
-		
-		memset(vid_desc.BackBuffer_for_3d_game, 0, size);
-	
-
-
-
-	
-	//memset(phd_winptr_my, 0, 307200);
-
-	//memset(vid_desc.BackBuffer_for_3d_game, 0, 307200);
-
-	
-
-        //char *phd_winptr_my = NULL;
-
-        //phd_winptr_my = (char *)dibdc->surface;
-
-        //очищаем m_BackBuffer (экран)
-        /*
-        for (int x = 0; x < Screen_Width; x++)
-        {
-                for (int y = 0; y < Screen_Height; y++)
-                {
-                        int Index = y * Screen_Width + x;
-
-                        phd_winptr_my[Index + 0] = 0;
-                }
-        }
-                */
+	//memset(vid_desc.BackBuffer_for_3d_game, 3, size);	//для теста цвет 3 красный
+	memset(vid_desc.BackBuffer_for_3d_game, 0, size);
 }
 
 

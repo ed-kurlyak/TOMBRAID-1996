@@ -964,22 +964,22 @@ int LoadTitle()
 
                 Screen_ApplyResolution(1.0, 1);
 
-                Load_Picture("data\\titleh", 0);
+				Load_Picture("data\\titleh");
 
                 g_NoInputCount = 0;
 
                 if (Bool_Level_Loaded == 0)
                 {
-                        if (Initialise_Level(0x14) == 0)  // 0x14 = title.phd level #20
-                        {
-                                return 0x180;   //384 десятичное GF_EXIT_GAME
-                        }
+                    if (Initialise_Level(0x14) == 0)  // 0x14 = title.phd level #20
+                    {
+                            return 0x180;   //384 десятичное GF_EXIT_GAME
+                    }
 
-                                                Bool_Level_Loaded = 1;
+					Bool_Level_Loaded = 1;
                 }
                 else
                 {
-                        Music_PlayLooped(2);
+					Music_PlayLooped(2);
                 }
 
                                 Display_Inventory(INV_TITLE_MODE);
@@ -1264,15 +1264,151 @@ finish:
 
 }
 
-void Load_Picture(const char* filename, int val)
+void* Load_File(const char* filename, void* mem_file_pointer, int flags)
 {
+	FILE* file = fopen(filename, "rb");
 
+	if (!file)
+	{
+		if (flags & 1)
+			return 0;
+
+		// Cannot find file '%s'
+		return 0;
+	}
+
+	if (fseek(file, 0, SEEK_END) != 0)
+	{
+		fclose(file);
+		return 0;
+	}
+
+	int file_size = ftell(file);
+
+	if (file_size == -1)
+	{
+		fclose(file);
+		return 0;
+	}
+
+	if (fseek(file, 0, SEEK_SET) != 0)
+	{
+		fclose(file);
+		return 0;
+	}
+
+	void* buffer = mem_file_pointer;
+
+	if (!buffer)
+	{
+		buffer = malloc(file_size);
+
+		if (!buffer)
+		{
+			fclose(file);
+			return 0;
+		}
+	}
+
+	if (fread(buffer, file_size, 1, file) != 1)
+	{
+		fclose(file);
+		return 0;
+	}
+
+	if (fclose(file) != 0)
+		return 0;
+
+	picture_file_size = file_size;
+
+	return buffer;
 }
 
-void Copy_BackBuffer_To_Screen()
+int Draw_Picture_To_Backbuffer(void* mem, uint8_t* picture)
 {
+	uint8_t* info = (uint8_t*)mem;
+	uint8_t* pcx = picture;
 
+	// Проверка заголовка PCX
+	if (pcx[0] != 10 || pcx[1] < 5 || pcx[2] != 1 || pcx[3] != 8 || pcx[2] != pcx[0x41])
+		return 0;
+
+	// Получаем размеры изображения
+	uint16_t width = *(uint16_t*)(pcx + 8) - *(uint16_t*)(pcx + 4) + 1;
+	uint16_t height = *(uint16_t*)(pcx + 10) - *(uint16_t*)(pcx + 6) + 1;
+
+	/*
+	info на стеке в tomb.exe
+	// Записываем размеры в структуру
+	*(uint16_t*)(info + 3) = width;
+	*(uint16_t*)(info + 5) = height;
+	*/
+
+	if (!width || !height)
+		return 0;
+
+	// Количество пикселей
+	int pixel_count = width * height;
+
+
+	// Начало RLE-данных после заголовка PCX (128 байт)
+	uint8_t* src = pcx + 0x80;
+
+	// Начало видеобуфера
+	uint8_t* dst = vid_desc.BackBuffer_for_3d_game;
+
+	// Распаковка PCX RLE
+	while (pixel_count > 1)
+	{
+		uint8_t value = *src++;
+
+		if ((value & 0xC0) == 0xC0)
+		{
+			int count = value & 0x3F;
+			value = *src++;
+
+			while (count-- > 0)
+			{
+				*dst++ = value;
+				pixel_count--;
+			}
+		}
+		else
+		{
+			*dst++ = value;
+			pixel_count--;
+		}
+	}
+
+	// Палитра находится в последних 768 байтах файла
+	uint8_t* palette = picture + picture_file_size - 0x300;
+
+	// Преобразование 8-битной палитры в 6-битную
+	for (int i = 0; i < 0x300; i++)
+	{
+		GameNormalPalette[i] = palette[i] >> 2;	// поделить на 4 нужно для палитры 0-63
+	}
+
+	return 1;
 }
+
+void Load_Picture(const char* pictureFileName)
+{
+	char fileName[0x78];
+
+	strcpy(fileName, pictureFileName);
+
+	strcat(fileName, (const char*)pcx_string);
+
+	//у нас загружается игра не с CDROM
+	//Compose_Path(fileName, Buffer_for_load_pictures);
+
+	void* picture = Load_File(fileName, Buffer_for_load_pictures, 0);
+
+	Draw_Picture_To_Backbuffer((void*)0, (uint8_t*)picture);
+}
+
+
 
 /*
 
@@ -1322,6 +1458,8 @@ void Write_Colors_To_Palette(const uint8_t* palette, uint8_t startIndex, uint32_
         }
 }
 
+#include <stdio.h> //для отладки fopen
+
 void Palette_Transition_Func()
 {
         // Проверяем, активен ли переход.
@@ -1359,15 +1497,14 @@ void Palette_Transition_Func()
 				}
 
                 // Завершаем переход.
-
-                                Palette_Flag = 0;
-                                Flag_Modify_Palette = 1;
+				Palette_Flag = 0;
+                Flag_Modify_Palette = 1;
         }
 
         // Записываем intermediate_palette
         // в аппаратную палитру VGA.
 
-                Write_Colors_To_Palette(intermediate_palette, 0, 256);
+		Write_Colors_To_Palette(intermediate_palette, 0, 256);
 
         // Если переход завершён, выходим.
 
@@ -1376,6 +1513,7 @@ void Palette_Transition_Func()
                 return;
         }
 
+		/*
         // Вычисляем пройденное расстояние.
         //16128 == 0x3F00
         uint32_t progress =     0x3F00 - val_max_curr_palette_16128;
@@ -1393,6 +1531,19 @@ void Palette_Transition_Func()
         // Получаем коэффициент перехода.
 
         uint16_t coefficient = (uint16_t)(progress >> 6);
+		*/
+
+		uint32_t progress = 0x3F00 - val_max_curr_palette_16128;
+
+		if ((progress & 0xFF00) == 0)
+		{
+			return;
+		}
+
+		uint16_t bx = (uint16_t)progress;
+		bx >>= 6;
+
+		uint16_t coefficient = bx;
 
         // Разрешаем копирование intermediate_palette
         // в source_palette при следующем вызове Prepare.
@@ -1411,8 +1562,8 @@ void Palette_Transition_Func()
 
                 uint8_t source = source_palette[i];
 
+				
 				/*
-
                 // SUB EAX, EDX.
                 // Разница между целевым и исходным компонентом.
 
@@ -1440,9 +1591,22 @@ void Palette_Transition_Func()
 
 				*/
 
+				/*
+
 				int16_t difference = (int16_t)target - (int16_t)source;
 
 				int32_t product = (int32_t)difference * (int32_t)coefficient;
+
+				uint16_t ax = (uint16_t)product;
+
+				uint8_t delta = (uint8_t)(ax >> 8);
+
+				intermediate_palette[i] = (uint8_t)(source + delta);
+				*/
+
+				int16_t difference = (int16_t)target - (int16_t)source;
+
+				int32_t product = difference * (int16_t)coefficient;
 
 				uint16_t ax = (uint16_t)product;
 
@@ -1457,6 +1621,17 @@ void Palette_Transition_Func()
 
 void Prepare_Palette_Transition(uint32_t duration, uint8_t* target)
 {
+	/*
+#include <stdio.h> //для отладки fopen
+
+
+	FILE* fp2;
+	fp2 = fopen("log.txt", "at");
+	fprintf(fp2, "Palette_Flag %d\n", Palette_Flag);
+	fclose(fp2);
+	*/
+	
+
 
         // EBX = duration
 
@@ -1550,103 +1725,73 @@ void Final_CleanUp()
 
 int main(void)
 {
-                //--------------------------------------------
-                // это моя функция, функции нету в tomb.exe
-                My_Setup_Game();
-                //--------------------------------------------
+        //--------------------------------------------
+        // это моя функция, функции нету в tomb.exe
+        My_Setup_Game();
+        //--------------------------------------------
 
-				/*
-				если бы и титульные экраны, и сама игра всегда использовали одно и то же разрешение,
-				например 640 × 480, то достаточно было бы одной переменной — текущего видеорежима
+		/*
+		если бы и титульные экраны, и сама игра всегда использовали одно и то же разрешение,
+		например 640 × 480, то достаточно было бы одной переменной — текущего видеорежима
 
-				VideoMode_Flag2 загружается из settings.dat
-				если VideoMode_Flag2 == 0 в игре разрешение 320x200
-				если VideoMode_Flag2 == 1 в игре разрешение 640x480
-				в титлах всегда разрешение 640x480
+		VideoMode_Flag2 загружается из settings.dat
+		если VideoMode_Flag2 == 0 в игре разрешение 320x200
+		если VideoMode_Flag2 == 1 в игре разрешение 640x480
+		в титлах всегда разрешение 640x480
 				
-				Но может быть следующая ситуация :
+		Но может быть следующая ситуация :
 					
-					1. Пользователь выбрал для игры 320 × 200.
-					2. VideoMode_Flag2 = 0.
-					3. Игра переходит на титульный экран, которому обязательно нужно 640 × 480.
-					4. VideoMode_Flag1 меняется на 1, а VideoMode_Flag2 остаётся 0.
-					5. Пользователь начинает игру.
-					6. Игра видит, что VideoMode_Flag1 != VideoMode_Flag2, и переключается обратно на 320 × 200.
+			1. Пользователь выбрал для игры 320 × 200.
+			2. VideoMode_Flag2 = 0.
+			3. Игра переходит на титульный экран, которому обязательно нужно 640 × 480.
+			4. VideoMode_Flag1 меняется на 1, а VideoMode_Flag2 остаётся 0.
+			5. Пользователь начинает игру.
+			6. Игра видит, что VideoMode_Flag1 != VideoMode_Flag2, и переключается обратно на 320 × 200.
 
-					- VideoMode_Flag1 — текущий установленный видеорежим. Он может соответствовать режиму титульного
-						экрана (640×480) или игровому режиму (320×200 / 640×480).
-					- VideoMode_Flag2 — выбранный пользователем видеорежим для самой игры.
-						Он сохраняется в settings.dat.
+			- VideoMode_Flag1 — текущий установленный видеорежим. Он может соответствовать режиму титульного
+				экрана (640×480) или игровому режиму (320×200 / 640×480).
+			- VideoMode_Flag2 — выбранный пользователем видеорежим для самой игры.
+				Он сохраняется в settings.dat.
 					
-					То есть VideoMode_Flag1 — фактический видеорежим всей видеосистемы.
-                */
+			То есть VideoMode_Flag1 — фактический видеорежим всей видеосистемы.
+        */
 
-                m_DemoLevel = 1;
-                m_SoundIsActive = 1;
-                VideoMode_Flag1 = 0;	// какой видеорежим установлен сейчас
-                VideoMode_Flag2 = 0;	// какой видеорежим требуется использовать(настройка пользователя)
-                screen_sizer = 1.0;
-                game_sizer = 1.0;
+        m_DemoLevel = 1;
+        m_SoundIsActive = 1;
+        VideoMode_Flag1 = 0;	// какой видеорежим установлен сейчас
+        VideoMode_Flag2 = 0;	// какой видеорежим требуется использовать(настройка пользователя)
+        screen_sizer = 1.0;
+        game_sizer = 1.0;
 
-                Initialize_Game();
+        Initialize_Game();
+        InitialiseStartInfo();
+        S_FrontEndCheck(&g_SaveGame);
+        Read_File_settings_dat();
+		VideoMode_Flag1 = 0;
+		Screen_ApplyResolution(1.0, 1);
+		Load_Picture("data\\eidospc");
+		Copy_BackBuff_To_Screen();
+		Prepare_Palette_Transition(60, GameNormalPalette);
+		Wait_Picture_Palette_Transition();
 
-                InitialiseStartInfo();
-                S_FrontEndCheck(&g_SaveGame);
-                Read_File_settings_dat();
-				VideoMode_Flag1 = 0;
-                                
-                                Screen_ApplyResolution(1.0, 1);
+        Play_FMV(9, 1);         //core design logo video
+        Play_FMV(10, 1);        //escape video compression
+        Play_FMV(0, 1);         //tomb raider 1 game intro video
 
-                Load_Picture("data\\eidospc", 0);
-                Copy_BackBuffer_To_Screen();
-
-                                /*
-                                unsigned int old_counter = 0;
-
-                                while (1)
-                                {
-                                        
-                                        //if (Frame_Counter - old_counter >= 60)
-                                        {
-                                                old_counter = Frame_Counter;
-
-                                                printf("Timer working! Frame_Counter = %d\n", Frame_Counter);
-                                        }
-                                }
-                                */
-
-
-
-
-                                Prepare_Palette_Transition(60, GameNormalPalette);
-                Wait_Picture_Palette_Transition();
-
-                Play_FMV(9, 1);         //core design logo video
-                Play_FMV(10, 1);        //escape video compression
-                Play_FMV(0, 1);         //tomb raider 1 game intro video
-
-                                /*
-                                void (_interrupt _far * Old_Key_Isr)(); // holds old keyboard interrupt handler
-
-                                Old_Key_Isr = _dos_getvect(9);
-
-                                _dos_setvect(9, Keyboard_Interrupt_Proc);
-                                */
-
-								VideoMode_Flag1 = -1;
+		VideoMode_Flag1 = -1;
                 
-                                if (g_GameMemory)
-                                {
-                                        free(g_GameMemory);
-                                        g_GameMemory = NULL;
-                                }
+        if (g_GameMemory)
+        {
+                free(g_GameMemory);
+                g_GameMemory = NULL;
+        }
 
-                                g_GameMemory = (int8_t*)malloc(g_Malloc_Size);
+        g_GameMemory = (int8_t*)malloc(g_Malloc_Size);
 
-                if (!g_GameMemory)
-                {
-                        printf("ERROR: Could not allocate enough memory");
-                }
+        if (!g_GameMemory)
+        {
+                printf("ERROR: Could not allocate enough memory");
+        }
 
         int intro_played = false;
         int loop_continue = true;
@@ -1677,7 +1822,7 @@ int main(void)
                         break;
 
                 case GF_START_CINE:
-                        gf_option = Play_Cinematic(gf_param);
+                        gf_option = StartCinematic(gf_param);
                         break;
 
                 case GF_START_DEMO:
@@ -1685,18 +1830,12 @@ int main(void)
                         break;
 
                 case GF_LEVEL_COMPLETE:
-                        
-                        //gf_option = Print_Final_Stats(g_CurrentLevel);
                         gf_option = Print_Level_Stats(gf_param);
-                        //g_LevelNumTR = (gf_param + 1);
-
                         break;
 
                 case GF_EXIT_GAME:
-
 						S_SaveSettings();
                         loop_continue = false;
-						
                         break;
 
                 default:

@@ -1,12 +1,16 @@
 @echo off
-
-rem установить путь к компилятору Watcom 10.6
 set WATCOM=C:\WATCOM10
 set PATH=%WATCOM%\BINNT;%WATCOM%\BINW;%PATH%
 
-rem  устанавливаем путь где находиться этот BAT файл
 cd /d "%~dp0"
 
+
+rem удаляем перед компиляцией TOMBRAID.EXE
+del /Q "D:\0.0-WATDOS106_now_decomp\TOMBRAID\TOMBRAID.EXE"
+
 wmake -a -f MAKEFILE
+
+rem копируем откомпилированный TOMBRAID.EXE в папку с игрой
+copy /Y "D:\0.0-WATDOS106_now_decomp\TOMBRAID\TOMBRAID.EXE" "D:\0.0-TOMBRAID\"
 
 pause

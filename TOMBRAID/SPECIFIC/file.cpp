@@ -72,9 +72,11 @@
 #include <stdio.h>
 
 
-char * Compose_Path(char * Level_Name)
+char* Compose_Path(const char* fileName)
 {
-	return 0;
+	sprintf(path_buff, "%c:\\%s", char_disk_letter, fileName);
+
+	return path_buff;
 }
 
 bool S_LoadLevel(char* szLevelName, int Level_Number)

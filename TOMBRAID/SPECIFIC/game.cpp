@@ -288,12 +288,10 @@ int Print_Final_Stats(int32_t level_num)
         
         while (!(g_Input & IN_SELECT) && !(g_Input & IN_DESELECT))
         {
-                Input_Update();
                 S_InitialisePolyList();
-                //ClearBackBuffer();
-                // Output_CopyBufferToScreen(); draw picture
+				//DoInventoryPicture(); draw picture
+				Input_Update();
                 T_DrawText();
-
                 S_OutputPolyList();
                 S_DumpScreen();
         }

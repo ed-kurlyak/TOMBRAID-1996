@@ -169,18 +169,15 @@ void S_FadeToBlack()
 	//memset(source_palette, 0, 0x300);
 	//memset(intermediate_palette, 0, 0x300);
 
-		uint8_t* palette = GameNormalPalette;
-
 		for (int i = 0; i < 0x300; i++)
 		{
-			palette[i] = 0;
+			GameNormalPalette[i] = 0;
 		}
 
 		Prepare_Palette_Transition(0x14, GameNormalPalette);
 
 		Wait_Picture_Palette_Transition();
-
-		//Clear_Back_Buffer();
+		
 		ClearBackBuffer();
 
 		Copy_BackBuff_To_Screen();
@@ -1125,7 +1122,8 @@ label2:
 
     if (water_variable == 0)
     {
-                Prepare_Palette_Transition(1, GameNormalPalette);
+
+		Prepare_Palette_Transition(1, GameNormalPalette);
     }
     else
     {
@@ -1170,63 +1168,15 @@ void setup_screen_size()
     {
         ScreenSizeInBytes_WidthXHeight = 0x4B000; // 640 * 480
 
-        BackBuffer_for_2d_pictures = (unsigned char*)malloc(0x4B000);
+        Buffer_for_load_pictures = (unsigned char*)malloc(0x4B000);
 
-        if (BackBuffer_for_2d_pictures == 0)
+        if (Buffer_for_load_pictures == 0)
         {
             printf("ERROR: Could not allocate enough memory");
         }
     }
 }
 
-/*
-void palette_manipulations(Color_Palette* pal)
-{
-
-}
-*/
-
-void palette_manipulations(uint32_t frames, uint8_t* new_palette)
-{
-    // frames = делитель (например 60 кадров)
-    // new_palette = edx (куда фейдимся)
-
-    // Если палитра не модифицируется — копируем текущую в "from"
-    //FROM = текущий FINAL после прошлого fade
-    /*
-    Происходит так :
-        Первый fade :
-        from = A
-        to = B
-        Второй fade(после завершения) :
-        from = B   ?(берётся уже итог предыдущего fade)
-        to = C
-    */
-    if (Flag_Modify_Palette == 0)
-    {
-        // копируем 768 байт (256 * RGB)
-        for (int i = 0; i < 0x300; i++)
-        {
-            current_palette[i] = final_palette[i];
-        }
-    }
-
-    // устанавливаем целевую палитру
-    copy_of_original_pallete = new_palette;
-
-    // eax = 0x3F00 = 16128
-    uint32_t value = 0x3F00;
-
-    // делим на количество кадров ? шаг за кадр
-    // аналог div (edx = 0)
-    val_step_palette_268 = value / frames;
-
-    // устанавливаем максимум (стартовое значение)
-    val_max_curr_palette_16128 = 0x3F00;
-
-    // включаем fade
-    Palette_Flag = 1;
-}
 
 
 int Get_Vid_Mode_Params(VBEInfoBlock_VESA_BLOCK* info)//(VBE_ModeInfo* v_param, int v_mode) //(VBEInfoBlock_VESA_BLOCK* info)
@@ -1367,7 +1317,6 @@ void DecreaseScreenSize(void)
 
     setup_screen_size();
 
-    //Clear_Back_Buffer();
 	ClearBackBuffer();
     Copy_BackBuff_To_Screen();
 
@@ -1375,7 +1324,7 @@ void DecreaseScreenSize(void)
 
 void Copy_BackBuff_To_Screen()
 {
-
+	(*PresentBackBuffer_GAME[offset_vid_desc->VideoMode_Flag])();
 }
 
 int Check_Video_Mode_List(uint16_t mode)

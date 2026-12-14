@@ -85,6 +85,7 @@ int32_t Display_Inventory(int inv_mode)
         }
         else
         {
+				//если в титлах то 0
                 S_FadeInInventory(0);
         }
 
@@ -213,11 +214,12 @@ int32_t Display_Inventory(int inv_mode)
 				
                 S_InitialisePolyList();
                 //копируем картинку на экран
-                DoInventoryPicture();
-                //новая функция в коде нету здесь в этом месте
-                //ClearBackBuffer();
 
-                phd_PushMatrix();
+				
+
+                DoInventoryPicture();
+
+				phd_PushMatrix();
                 phd_TranslateAbs(ring.ringpos.x, ring.ringpos.y, ring.ringpos.z);
                 phd_RotYXZ(ring.ringpos.y_rot, ring.ringpos.x_rot, ring.ringpos.z_rot);
 
@@ -1216,7 +1218,7 @@ void DrawInventoryItem(INVENTORY_ITEM *inv_item)
 
 void S_FadeInInventory(int32_t fade)
 {
-
+	/*
         if (g_CurrentLevel != g_GameFlow.title_level_num)
         {
                 //если в режиме игры (не титульный уровень)
@@ -1227,12 +1229,31 @@ void S_FadeInInventory(int32_t fade)
                 //надо затемнить картинку как ТР1
                 // S_Output_CopyFromPicture();
         }
+		*/
+
+	S_CopyScreenToBuffer();
+
+	//если в титлах то 0
+	if (fade == 0)
+		return;
+
+	fade_value = 0x100000;
+	fade_limit = 0x180000;
+	fade_adder = 0x8000;
+
 }
 
-void S_FadeOutInventory(int32_t fade)
+void S_FadeOutInventory(int value)
 {
-        // not implemented in TombATI
+	if (value == 0)
+		return;
+
+	fade_value = 0x180000;
+	fade_limit = 0x100000;
+	fade_adder = -0x8000;
 }
+
+
 /*
 void Sound_StopAmbientSounds()
 {
@@ -1242,16 +1263,77 @@ void Sound_StopAmbientSounds()
 
 void S_SoundVolume(int Volume) {}
 
+void S_CopyScreenToBuffer()
+{
+	if (Buffer_for_load_pictures == 0)
+		return;
+
+	if (ScreenSizeInBytes_WidthXHeight == 0)
+		return;
+
+	int pixelCount = vid_desc.Scaled_Screen_Height;
+	pixelCount *= vid_desc.Scaled_Screen_Width;
+
+	if (pixelCount <= 0)
+		return;
+
+	unsigned char* src = vid_desc.BackBuffer_for_3d_game;
+	unsigned char* dst = Buffer_for_load_pictures;
+
+	while (pixelCount > 0)
+	{
+		*dst++ = *src++;
+		pixelCount--;
+	}
+}
+
 void DoInventoryPicture()
 {
-        //выводим картинку на экран
+	
+	if (fade_value != fade_limit)
+	{
+		fade_value += fade_adder;
+	}
+	
+	//int fade_value = 0x180000;
+	//int fade_value = 100000;
+	
 
-        //если это игра то перед этим
-        //вызывается S_FadeInInventory(int32_t fade)
-        //что бы сделать снимок экрана игры
+	int pixelCount = vid_desc.Screen_Height;
+	pixelCount *= vid_desc.Screen_Width;
 
-        //если это титульный уровень выводим
-        // background картинку на экран
+	unsigned char* dst = (unsigned char*)vid_desc.BackBuffer_for_3d_game;
+	unsigned char* src = (unsigned char*)Buffer_for_load_pictures;
+
+	int fade = (int16_t)(fade_value >> 16);
+
+	if (src)
+	{
+		if (fade == 0x10)
+		{
+			memcpy(dst, src, pixelCount);
+			return;
+		}
+
+		fade <<= 8;
+
+		while (pixelCount > 0)
+		{
+			unsigned char color = *src++;
+			//*dst++ = depthq_table[fade][color];
+			*dst++ = *((char*)depthq_table + (fade + color));
+			//*dst++ = color;
+			pixelCount--;
+		}
+	}
+	else
+	{
+		while (pixelCount > 0)
+		{
+			*dst++ = 0;
+			pixelCount--;
+		}
+	}
 }
 
 void S_FinishInventory()
