@@ -218,7 +218,7 @@ void TempVideoRemove_ApplyResolution()
 
 void Initialize_Screen()
 {
-        if (g_CurrentLevel != 0x14)
+        if (g_CurrentLevel != 0x14)	//20 уровень это титлы
         {
                 TempVideoRemove_ApplyResolution();
         }
@@ -226,7 +226,7 @@ void Initialize_Screen()
         Prepare_Palette_Transition(0x3C, GameNormalPalette);
 }
 
-int Initialise_Level(int LevelNum)
+int InitialiseLevel(int LevelNum)
 {
 
 	
@@ -1025,8 +1025,9 @@ void Setup_Mouse2()
 
 }
 
-void Screen_ApplyResolution(double in_screen_size, int requested_video_mode) //int val2_eax)
+void ApplyResolution(double in_screen_size, int requested_video_mode) //int val2_eax)
 {
+	
         // на входе VideoMode_Flag1 = 0
         // in_screen_size = 1.0 double
         // requested_video_mode = eax = 1
@@ -1043,6 +1044,9 @@ void Screen_ApplyResolution(double in_screen_size, int requested_video_mode) //i
                         return;
                 }
         }
+
+		//#include "3d_gen.h" //phd_AlterFOV()
+		//phd_AlterFOV(80 * PHD_DEGREE);
 
         /*
     if (val2_eax != VideoMode_Flag1)
@@ -1077,14 +1081,17 @@ label1:
         {
                 Switch_Video_Mode();
                 //goto On_Exit;
+
         }
         else
         {
-                setup_screen_size();
+
+			setup_screen_size();
         }
 
 //On_Exit:
 
+		
         return;
 
 }
@@ -1127,7 +1134,7 @@ label2:
     }
     else
     {
-                Prepare_Palette_Transition(1, GameWaterPalette);
+        Prepare_Palette_Transition(1, GameWaterPalette);
     }
         
     return 1;

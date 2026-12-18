@@ -77,7 +77,7 @@ static RGB888 m_ColorBarMap[][COLOR_STEPS] = {
          {120, 60, 70}},
 };
 
-static void Overlay_GetBarLocation(int8_t bar_location, int32_t width, int32_t height, int32_t *x, int32_t *y);
+//static void Overlay_GetBarLocation(int8_t bar_location, int32_t width, int32_t height, int32_t *x, int32_t *y);
 //static void S_DrawHealthBar(int32_t value, int32_t value_max, int32_t bar_type);
 
 /*
@@ -85,6 +85,7 @@ static void Overlay_OnAmmoTextRemoval(const TEXTSTRING *textstring);
 static void Overlay_OnFPSTextRemoval(const TEXTSTRING *textstring);
 */
 
+/*
 static void Overlay_GetBarLocation(int8_t bar_location, int32_t width,
                                                                    int32_t height, int32_t *x, int32_t *y)
 {
@@ -127,6 +128,7 @@ static void Overlay_GetBarLocation(int8_t bar_location, int32_t width,
 
         m_BarOffsetY[bar_location] += height + bar_spacing;
 }
+*/
 
 
 void S_DrawHealthBar(int health)

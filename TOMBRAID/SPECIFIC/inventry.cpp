@@ -70,7 +70,7 @@ int32_t Display_Inventory(int inv_mode)
         }
 
         int32_t pass_mode_open = 0;
-        phd_AlterFOV(80 * PHD_DEGREE);
+		phd_AlterFOV(80 * PHD_DEGREE);
         g_InvMode = inv_mode;
         m_InvNFrames = 2;
         Construct_Inventory();
@@ -942,7 +942,7 @@ void Construct_Inventory()
         
         if (g_InvMode != INV_TITLE_MODE)
 		{
-			Screen_ApplyResolution(1.0, VideoMode_Flag1);
+			ApplyResolution(1.0, VideoMode_Flag1);
         }
         
         /*

@@ -52,21 +52,21 @@ int Print_Level_Stats(int32_t level_num)
                         break;
 
                 case 1:
-                        Print_Final_Stats(1);
+                        PrintFinalStats(1);
                         return 2;
 
                         break;
 
                 case 2:
 
-                        Print_Final_Stats(2);
+                        PrintFinalStats(2);
                         return 3;
 
                         break;
 
                 case 3:
 
-                        Print_Final_Stats(3);
+                        PrintFinalStats(3);
                         return 4;
 
                         break;
@@ -80,28 +80,28 @@ int Print_Level_Stats(int32_t level_num)
 
                 case 5:
 
-                        Print_Final_Stats(5);
+                        PrintFinalStats(5);
                         return 6;
 
                         break;
 
                 case 6:
 
-                        Print_Final_Stats(6);
+                        PrintFinalStats(6);
                         return 7;
 
                         break;
 
                 case 7:
 
-                        Print_Final_Stats(7);
+                        PrintFinalStats(7);
                         return 8;
 
                         break;
 
                 case 8:
 
-                        Print_Final_Stats(8);
+                        PrintFinalStats(8);
                         return 9;
 
                         break;
@@ -115,28 +115,28 @@ int Print_Level_Stats(int32_t level_num)
 
                 case 10:
 
-                        Print_Final_Stats(10);
+                        PrintFinalStats(10);
                         return 11;
 
                         break;
 
                 case 11:
 
-                        Print_Final_Stats(11);
+                        PrintFinalStats(11);
                         return 12;
 
                         break;
 
                 case 12:
 
-                        Print_Final_Stats(12);
+                        PrintFinalStats(12);
                         return 13;
 
                         break;
 
                 case 13:
 
-                        Print_Final_Stats(13);
+                        PrintFinalStats(13);
                         //return 0x52;
                         return 18 | GF_START_CINE;
 
@@ -152,7 +152,7 @@ int Print_Level_Stats(int32_t level_num)
 
                 case 15:
 
-                        Print_Final_Stats(15);
+                        PrintFinalStats(15);
                         //Final_Titiles_After_Last_Level();
                         return GF_EXIT_TO_TITLE;
 
@@ -160,14 +160,14 @@ int Print_Level_Stats(int32_t level_num)
 
                 case 16:
 
-                        Print_Final_Stats(4);
+                        PrintFinalStats(4);
                         return 5;
 
                         break;
 
                 case 17:
 
-                        Print_Final_Stats(9);
+                        PrintFinalStats(9);
                         return 10;
 
                         break;
@@ -180,7 +180,7 @@ int Print_Level_Stats(int32_t level_num)
 
                 case 19:
 
-                        Print_Final_Stats(14);
+                        PrintFinalStats(14);
                         return 15;
 
                         break;
@@ -195,7 +195,7 @@ int Print_Level_Stats(int32_t level_num)
         }
         else
         {
-                return Print_Final_Stats(level_num);
+                return PrintFinalStats(level_num);
         }
 
         return 0;
@@ -203,7 +203,7 @@ int Print_Level_Stats(int32_t level_num)
 }
 
 
-int Print_Final_Stats(int32_t level_num)
+int PrintFinalStats(int32_t level_num)
 {
         char string[100];
         char time_str[100];
@@ -211,7 +211,8 @@ int Print_Final_Stats(int32_t level_num)
 
 		//Create_Normal_Palette();
 
-		Screen_ApplyResolution(1.0, VideoMode_Flag1);
+		ApplyResolution(1.0, VideoMode_Flag1);
+
 		Prepare_Palette_Transition(0x3C, GameNormalPalette);
 
         Text_Init();

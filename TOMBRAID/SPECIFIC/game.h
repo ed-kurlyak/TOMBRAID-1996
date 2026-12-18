@@ -5,7 +5,7 @@
 #include "types.h"
 
 void Final_Titiles_After_Last_Level();
-int Print_Final_Stats(int32_t level_num);
+int PrintFinalStats(int32_t level_num);
 int Print_Level_Stats(int32_t level_num);
 int GameLoop(int demo_mode);
 void Initialise_Camera();

@@ -44,7 +44,7 @@ int32_t  Play_Cinematic(int32_t level_num)
 
 int32_t StartCinematic(int32_t level_num)
 {
-	Initialise_Level(level_num);
+	InitialiseLevel(level_num);
 
     InitCinematicRooms();
 

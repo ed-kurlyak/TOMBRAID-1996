@@ -24,7 +24,7 @@ int32_t Screen_GetResHeightDownscaled();
 int32_t Screen_GetRenderScale(int32_t unit);
 int32_t Screen_GetRenderScaleGLRage(int32_t unit);
 
-// void Screen_ApplyResolution();
+// void ApplyResolution();
 
 //int32_t Center_X_Screen; тут была функция GetWindth() / 2
 //int32_t Center_Y_Screen;

@@ -147,7 +147,7 @@ int32_t Screen_GetRenderScaleGLRage(int32_t unit)
 	//return round(result);
 }
 /*
-void Screen_ApplyResolution()
+void ApplyResolution()
 {
 	m_ResolutionIdx = m_PendingResolutionIdx;
 	Output_ApplyResolution();

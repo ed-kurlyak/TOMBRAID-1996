@@ -15,8 +15,8 @@ void __interrupt DOS_Critical_Error_Handler();
 
 
 int Initialise_Level_Flags();
-// int Initialise_Level(int LevelNum);
-int Initialise_Level(int LevelNum);
+// int InitialiseLevel(int LevelNum);
+int InitialiseLevel(int LevelNum);
 void Initialise_Game_Flags();
 //int Compose_Colour(int inputR, int inputG, int inputB);
 int FindNearestPaletteColor(int red, int green, int blue);
@@ -35,8 +35,8 @@ int Set_Video_Mode_640x480(int v_mode);
 void Clear_Back_Buffer();
 int Setup_Mouse1();
 void Setup_Mouse2();
-//void Screen_ApplyResolution(double val1, int val2);
-void Screen_ApplyResolution(double in_screen_size, int requested_video_mode);
+//void ApplyResolution(double val1, int val2);
+void ApplyResolution(double in_screen_size, int requested_video_mode);
 int Switch_Video_Mode();
 void setup_screen_size();
 int Check_Video_Mode_List(uint16_t mode);

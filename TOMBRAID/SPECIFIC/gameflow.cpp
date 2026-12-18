@@ -11,13 +11,13 @@
 
 //int g_LevelLoaded;
 
+
+
+
 void Play_FMV(int v1, int v2)
 {
 
 }
-
-#include <stdlib.h>	//printf()
-
 
 
 void Play_FMV_Init_Malloc(int v1, int v2)
@@ -32,6 +32,15 @@ void Play_FMV_Init_Malloc(int v1, int v2)
 
         g_GameMemory = (int8_t *)malloc(g_Malloc_Size);
 
+
+		/*
+		важное замечание!!!
+		если (строка ниже) убрать эту строку и VideoMode_Flag1 не присвоить -1
+		то после уровня Tomb of Tihocan будет cut scene, а потом начнется уровень City of Khamoon
+		и в начале уровня City of Khamoon будет проблема с FOV после кут сцены
+		*/
+		VideoMode_Flag1 = -1;
+
         if (!g_GameMemory)
         {
                 printf("ERROR: Could not allocate enough memory");
@@ -42,7 +51,7 @@ void Play_FMV_Init_Malloc(int v1, int v2)
 }
 
 
-
+/*
 void Init_GameFlow()
 {
         sprintf(&g_GameFlow.strings[GS_HEADING_INVENTORY][0], "%s", "INVENTORY");
@@ -617,8 +626,9 @@ void Init_GameFlow()
                 g_GameFlow.levels[5].secrets = 0;
         }
 }
+*/
 
-#include <stdlib.h> //debug printf()
+//#include <stdlib.h> //debug printf()
 
 int StartNewGame(int LevelNum)
 {
@@ -677,7 +687,7 @@ int StartNewGame(int LevelNum)
                 Initialise_Level_Flags();
         }
 
-        if (!Initialise_Level(LevelNum))
+        if (!InitialiseLevel(LevelNum))
         {
                 g_CurrentLevel = 0;
 
