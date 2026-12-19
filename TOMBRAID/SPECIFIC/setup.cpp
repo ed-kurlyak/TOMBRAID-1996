@@ -886,16 +886,16 @@ void DOS_Interrupt_Handler_Register(int install, unsigned int index)
                 Восстановление старого DOS-вектора.
         */
 
-        memset(&regs, 0, 0x1C);
-        memset(&sregs, 0, 0x0C);
+		memset(&regs, 0, sizeof(regs));
+		memset(&sregs, 0, sizeof(sregs));
 
-        regs.w.ax = 0x2500 + entry->interruptNumber;
+		regs.x.eax = 0x2500 + entry->interruptNumber;
 
-        regs.w.dx = entry->oldDosOffset;
+		regs.x.edx = entry->oldDosOffset;
 
-        sregs.ds = (WORD)entry->oldDosSegmentSlot;
+		sregs.ds = entry->oldDosSegmentSlot;
 
-        int386x(0x21, &regs, &outRegs, &sregs);
+		int386x(0x21, &regs, &outRegs, &sregs);
 
         /*
                 Восстановление старого Real Mode-вектора.
@@ -923,6 +923,7 @@ void DOS_Interrupt_Handler_Register(int install, unsigned int index)
         */
 
         //bufferAddress = *(DWORD*)entry->bufferPointer;
+		bufferAddress = *entry->bufferPointer;
 
         if (entry->realModeSource != 0)
         {
@@ -933,6 +934,18 @@ void DOS_Interrupt_Handler_Register(int install, unsigned int index)
                 //_nfree_((void*)bufferAddress);
                 free((void*)bufferAddress);
         }
+
+		/*
+				Очистка указателя на выделенную память.
+		*/
+
+		*entry->bufferPointer = 0;
+
+		/*
+				Сброс флага регистрации.
+		*/
+
+		entry->registered = 0;
 }
 
 

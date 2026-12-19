@@ -151,17 +151,14 @@ int Read_File_settings_dat()
 
 */
 
-void Error_MSG()
-{
-
-}
-
+/*
 
 void Exit_message(char* message)
 {
         printf(message);
         //здесь должен быть выход из игры exit()
 }
+*/
 
 
 int S_SaveSettings()
@@ -596,7 +593,7 @@ unsigned long Allocate_Real_Mode_Buffer(unsigned int size)
         // Проверяем статус
         if (regs.w.cflag)
         {
-                Error_MSG();
+			Error_MSG();
         }
 
         // При успехе:
@@ -1274,7 +1271,11 @@ void* Load_File(const char* filename, void* mem_file_pointer, int flags)
 			return 0;
 
 		// Cannot find file '%s'
-		return 0;
+
+		char message[256];
+		sprintf(message, "Cannot find file '%s'", filename);
+		On_Game_Exit2(message);
+		//return 0;
 	}
 
 	if (fseek(file, 0, SEEK_END) != 0)
@@ -1287,7 +1288,11 @@ void* Load_File(const char* filename, void* mem_file_pointer, int flags)
 
 	if (file_size == -1)
 	{
-		fclose(file);
+		char message[256];
+		sprintf(message, "File '%s'", filename);
+		On_Game_Exit2(message);
+
+		//fclose(file);
 		return 0;
 	}
 
@@ -1305,20 +1310,22 @@ void* Load_File(const char* filename, void* mem_file_pointer, int flags)
 
 		if (!buffer)
 		{
-			fclose(file);
-			return 0;
+			On_Game_Exit3();
+			//fclose(file);
+			//return 0;
 		}
 	}
 
 	if (fread(buffer, file_size, 1, file) != 1)
 	{
 		fclose(file);
-		return 0;
+
+		char message[256];
+		sprintf(message, "File '%s'", filename);
+		On_Game_Exit2(message);
+		
 	}
-
-	if (fclose(file) != 0)
-		return 0;
-
+	
 	picture_file_size = file_size;
 
 	return buffer;
@@ -2285,15 +2292,127 @@ void My_Setup_Game()
 		}
 }
 
+void Final_CleanUp2()
+{
+	
+	if (Sound_Enabled_Var1 != 0)
+	{
+		//Free_Mem2();
+
+		// таймер для звук.микшера функция sDIGIDriver.pfnMixFunction		
+		sosTIMERRemoveEvent(hDIGITimer);
+
+		//Final_CleanUp4(hDIGIDriver, 1);
+
+		Sound_Enabled_Var1 = 0;
+
+	}
+
+	/*
+	Sound_Enabled_Var2 = Final_CleanUp3(0);
+	*/
+}
+
 void Final_CleanUp()
 {
-	free(g_GameMemory);
+	//мой код
 	free(vid_desc.BackBuffer_for_3d_game);
 	Sound_UnInit();
 	Set_Video_Mode_INT10h(3);
 
-	printf("\n\nTomb Raider (c) Core Design. %s %s \n", "Oct 30 1996", "16:24:55");
-	printf("\n\nEd Kurlyak 2024-2026\n");
+	Final_CleanUp2();
+	
+
+	if (G_timerHandle != 0xFFFFFFFF)
+	{
+		// таймер для игры для функции TickerIncrementFunc
+		sosTIMERRemoveEvent(G_timerHandle);
+	}
+	
+	DOS_Interrupt_Handler_Register(0, 0);
+	DOS_Interrupt_Handler_Register(0, 1);
+	DOS_Interrupt_Handler_Register(0, 2);
+
+	/*
+
+	if (VideoModeParams_PTR != nullptr)
+	{
+		Free_Mem_Manager(VideoModeParams_PTR);
+	}
+
+	if (curr_video_mode_3_text_mode == 3)
+	{
+		SetUp_Video(font_info_HEIGHT);
+	}
+	else
+	{
+		Set_Video_Mode_INT10h(curr_video_mode_3_text_mode);
+	}
+
+	// возможно функция из SOS библиотеки
+	Get_Set_Curr_Time_Date();
+	*/
+}
+
+void Error_MSG()
+{
+	On_Game_Exit1("Cannot allocate Real Mode buffer");
+}
+
+void On_Game_Exit1(const char* message)
+{
+	Final_CleanUp();
+
+	fflush(stdout);
+
+	printf(message);
+	
+	exit(0);
+}
+
+void On_Game_Exit2(const char* message)
+{
+
+	Final_CleanUp();
+
+	fflush(stdout);
+
+	//добавить еще strerror
+
+	printf(message);
+
+	exit(0);
+}
+
+void On_Game_Exit3()
+{
+	On_Game_Exit1("Out of memory.");
+}
+
+
+void Exit_message(const char* message)
+{
+
+	if ((g_Input & IN_SELECT))
+	{
+		do
+		{
+			Input_Update();
+
+		} while ((g_Input& IN_SELECT));
+	}
+
+	if (g_GameMemory)
+	{
+		free(g_GameMemory);
+	}
+
+	char buff[256];
+
+	sprintf(buff, "\n\nTomb Raider (c) Core Design. %s %s \n%s\n", "Oct 30 1996", "16:24:55", message);
+
+		On_Game_Exit1(buff);
+
 }
 
 int main(void)
@@ -2370,17 +2489,20 @@ int main(void)
         int loop_continue = true;
 
         int32_t gf_option = LoadTitle();
-
-                //int32_t gf_option = 2;
+		int32_t gf_param = 0;
+		int32_t gf_direction = 0;
 
         while (loop_continue)
         {
-                                //операция обнуляет биты 0–5, сохраняя биты начиная с 6-го
-                                //~63 = маска, в которой младшие 6 бит обнулены, а остальные установлены
-                                // опция цикла gf_option & 0b1111111111000000;    
-                                int32_t gf_direction = gf_option & ~((1 << 6) - 1);
-                                // номер уровня (1 << 6) - 1 = 63 = 0b00111111
-                                int32_t gf_param = gf_option & ((1 << 6) - 1);
+                //операция обнуляет биты 0–5, сохраняя биты начиная с 6-го
+                //~63 = маска, в которой младшие 6 бит обнулены, а остальные установлены
+                // опция цикла gf_option & 0b1111111111000000;    
+				//int32_t gf_direction = gf_option & ~((1 << 6) - 1);
+				gf_direction = gf_option & ~((1 << 6) - 1);
+                                
+				// номер уровня (1 << 6) - 1 = 63 = 0b00111111
+				//int32_t gf_param = gf_option & ((1 << 6) - 1);
+				gf_param = gf_option & ((1 << 6) - 1);
 
                 switch (gf_direction)
                 {
@@ -2408,6 +2530,9 @@ int main(void)
 					case GF_EXIT_GAME:
 							S_SaveSettings();
 							loop_continue = false;
+
+							Exit_message(0);
+
 							break;
 
 					default:
@@ -2416,8 +2541,15 @@ int main(void)
         }
 
 
-		//функция очистки всего
-		Final_CleanUp();
+//доработать переход сюда!!!		
+MAIN_Unknown_request:
+
+		char buff[256];
+
+		sprintf(buff, "MAIN: Unknown request %x %d", gf_option, gf_param);
+
+		Exit_message(buff);
+
 
 		return 0;
 }

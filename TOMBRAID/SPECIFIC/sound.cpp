@@ -575,8 +575,7 @@ void HMI_Setup_Sound(int Sound_Flag)
 	
 		Sound_Enabled_Var1 = 1;
 
-		sosTIMERRegisterEvent(120, sDIGIDriver.pfnMixFunction,
-			&hDIGITimer);
+		sosTIMERRegisterEvent(120, sDIGIDriver.pfnMixFunction, &hDIGITimer);
 
 		if (sDIGIDriver.wDriverBitsPerSample == 0x10)
 		{

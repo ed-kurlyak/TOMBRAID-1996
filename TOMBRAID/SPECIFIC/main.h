@@ -11,8 +11,11 @@
 void* Load_File(const char* filename, void* mem_file_pointer, int flags);
 int Draw_Picture_To_Backbuffer(void* mem, uint8_t* picture);
 
+void On_Game_Exit1(const char* message);
+void On_Game_Exit2(const char* message);
+void On_Game_Exit3();
 void Error_MSG();
-void Exit_message(char* message);
+void Exit_message(const char* message);
 
 void Palette_Transition_Func();
 
